@@ -75,3 +75,25 @@ h4 {
   font-size: inherit;
   text-wrap: balance;
 }
+
+/* The hidden attribute must always win, even over a class that sets
+   display: flex or grid. Without this, <div class="player" hidden> shows. */
+[hidden] {
+  display: none !important;
+}
+
+/* Native <dialog> comes with a border, padding and a max size */
+dialog {
+  border: 0;
+  padding: 0;
+  max-width: none;
+  max-height: none;
+  color: inherit;
+}
+
+/* Form fields don't inherit font by default (handled above); also make
+   placeholder text use the current colour at reduced strength */
+::placeholder {
+  color: currentColor;
+  opacity: 0.6;
+}

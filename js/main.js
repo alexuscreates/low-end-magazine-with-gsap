@@ -27,7 +27,11 @@ function renderStories(stories) {
   // TODO
 }
 
-function renderCrate(records) {
+/**
+ * Build The Vault records into [data-list="vault"] from #record-template.
+ * @param {Array} records from data/vault.json
+ */
+function renderVault(records) {
   // TODO
 }
 
@@ -39,21 +43,25 @@ function renderListings(shows) {
 // Each section gets its own function so you can build and test one at a time.
 // The motion notes in Figma (right of the homepage) describe each one.
 
+function initMotionToggle() {}   // [data-motion-toggle]: aria-pressed + data-motion="reduced" on <html>, saved in localStorage
 function initSmoothScroll() {}   // Lenis + ScrollTrigger.update
 function initPreloader() {}      // counter 000 → 100, then wipe up
 function initNav() {}            // solid after the hero
-function initMenu() {}           // one timeline: play() to open, reverse() to close
+function initMenu() {}           // <dialog>: showModal()/close(), aria-expanded, one timeline
 function initCursor() {}         // dot follows the mouse with gsap.quickTo
-function initHero() {}           // load timeline + scrubbed sink on scroll
+function initHero() {}           // load timeline + scrubbed sink; [data-video-toggle] pauses the reel
 function initCover() {}          // photo reveal, tag drawing, quote highlight
 function initSpread() {}         // underline draw, "Rooms, not stages.", year counter
 function initStoryIndex() {}     // hover image that follows the cursor
 function initStoopTalk() {}      // stair letters, pinned quote fill
 function initMarquee() {}        // loop + scroll velocity
-function initCrate() {}          // colour flood + record hovers + player
+function initVault() {}          // colour flood + record hovers
+function initPlayer() {}         // [data-player]: hidden attr, data-state, aria-label swap
 function initListings() {}       // row hover states
 function initNewsletter() {}     // form validation + success state
 function initFooter() {}         // wordmark rises letter by letter
+function initPageTransition() {} // [data-transition-link]: orange panel up, go, panel off on the next page
+function initStoryPage() {}      // story pages only: body[data-page="story"]
 
 // 4. Start ------------------------------------------------------------------
 async function init() {

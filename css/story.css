@@ -1,0 +1,458 @@
+/* ==========================================================================
+   LOW END — story.css
+   Layout for the story pages (stoop-talk.html, pipe-dreams.html).
+   Both pages use the same classes; only the words and photos change.
+   Desktop-first, same breakpoints as home.css:
+     tablet  @media (max-width: 1024px)
+     phone   @media (max-width: 600px)   the grid has 4 columns here
+   ========================================================================== */
+
+/* ////////////////////////////////////// */
+/* Header */
+/* ////////////////////////////////////// */
+
+.story__header {
+  padding-top: calc(var(--nav-height) + var(--space-7));
+}
+
+.story__back {
+  grid-column: 1 / -1;
+  justify-self: start;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+}
+
+.story__back:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+.story__label {
+  grid-column: 1 / 7;
+  margin-top: var(--space-7);
+}
+
+.story__number {
+  grid-column: 7 / 13;
+  justify-self: end;
+  margin-top: var(--space-7);
+}
+
+.story__title {
+  grid-column: 1 / -1;
+  margin-top: var(--space-5);
+  font-size: var(--fs-display-feature);
+}
+
+/* Longer titles ("Pipe Dreams") use a smaller size so they fit on one line */
+.story__title--long {
+  font-size: var(--fs-display-feature-sm);
+}
+
+.story__dek {
+  grid-column: 1 / 6;
+  margin-top: var(--space-7);
+  font-size: var(--fs-dek);
+  font-weight: var(--weight-medium);
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-slight);
+}
+
+.story__credits {
+  grid-column: 9 / 13;
+  align-self: end;
+  font-size: var(--fs-mono-xs);
+  line-height: var(--lh-body);
+}
+
+/* Facts row: four label/value pairs */
+.story__facts {
+  margin-top: var(--space-9);
+  padding-block: var(--space-4);
+  border-block: var(--rule);
+}
+
+.story__facts div {
+  grid-column: span 3;
+}
+
+.story__facts dt {
+  font-size: var(--fs-mono-xs);
+  color: var(--muted);
+}
+
+.story__facts dd {
+  margin-top: var(--space-1);
+}
+
+.story__lead-media {
+  margin-top: var(--space-6);
+}
+
+.story__lead-image {
+  width: 100%;
+  aspect-ratio: var(--ratio-cinema);
+  object-fit: cover;
+}
+
+.story__lead-caption {
+  margin-top: var(--space-3);
+  font-size: var(--fs-mono-xs);
+}
+
+.story__lead-caption span {
+  grid-column: 1 / -1;
+}
+
+@media (max-width: 1024px) {
+  .story__dek {
+    grid-column: 1 / 9;
+  }
+
+  .story__credits {
+    grid-column: 1 / -1;
+    margin-top: var(--space-6);
+  }
+
+  .story__lead-image {
+    aspect-ratio: var(--ratio-photo);
+  }
+}
+
+@media (max-width: 600px) {
+  .story__label {
+    grid-column: 1 / 3;
+  }
+
+  .story__number {
+    grid-column: 3 / 5;
+  }
+
+  .story__dek {
+    grid-column: 1 / -1;
+  }
+
+  .story__facts {
+    row-gap: var(--space-4);
+  }
+
+  .story__facts div {
+    grid-column: span 2;
+  }
+
+  .story__lead-image {
+    aspect-ratio: var(--ratio-landscape);
+  }
+}
+
+/* ////////////////////////////////////// */
+/* Standfirst and cast */
+/* ////////////////////////////////////// */
+
+.story__opening {
+  padding-block: var(--space-12) var(--space-10);
+}
+
+.story__standfirst {
+  grid-column: 1 / 8;
+  font-size: var(--fs-intro);
+  font-weight: var(--weight-bold);
+  line-height: var(--lh-intro);
+  letter-spacing: var(--ls-tight);
+}
+
+.story__cast {
+  grid-column: 9 / 11;
+  grid-row: 1;
+}
+
+.story__cast-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
+  margin-top: var(--space-4);
+}
+
+.story__cast-list li {
+  display: flex;
+  flex-direction: column;
+}
+
+.story__cast-name {
+  font-weight: var(--weight-bold);
+}
+
+.story__side {
+  grid-column: 11 / 13;
+  grid-row: 1;
+  align-self: start;
+}
+
+.story__side-image {
+  width: 100%;
+  aspect-ratio: var(--ratio-print);
+  object-fit: cover;
+}
+
+@media (max-width: 1024px) {
+  .story__standfirst {
+    grid-column: 1 / -1;
+  }
+
+  .story__cast {
+    grid-column: 1 / 7;
+    grid-row: 2;
+    margin-top: var(--space-9);
+  }
+
+  .story__side {
+    grid-column: 8 / 13;
+    grid-row: 2;
+    margin-top: var(--space-9);
+  }
+}
+
+@media (max-width: 600px) {
+  .story__cast {
+    grid-column: 1 / 3;
+  }
+
+  .story__side {
+    grid-column: 3 / 5;
+  }
+}
+
+/* ////////////////////////////////////// */
+/* Parts */
+/* ////////////////////////////////////// */
+
+.story__part {
+  padding-block: var(--space-10);
+}
+
+.story__part-head {
+  grid-column: 1 / 6;
+  align-self: start;
+}
+
+/* Sticky: the part title stays in view while its text scrolls past */
+@media (min-width: 1025px) {
+  .story__part-head {
+    position: sticky;
+    top: calc(var(--nav-height) + var(--space-5));
+  }
+}
+
+.story__part-title {
+  margin-top: var(--space-3);
+  font-size: var(--fs-display-md);
+}
+
+/* Body copy: one readable column */
+.story__body {
+  grid-column: 7 / 12;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  max-width: var(--measure-body);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+}
+
+/* Orange square that ends the story, a print magazine habit */
+.story__end {
+  width: 0.75rem;
+  height: 0.75rem;
+  background-color: var(--color-accent);
+}
+
+@media (max-width: 1024px) {
+  .story__part-head {
+    grid-column: 1 / -1;
+  }
+
+  .story__body {
+    grid-column: 1 / 11;
+    margin-top: var(--space-7);
+  }
+}
+
+@media (max-width: 600px) {
+  .story__part {
+    padding-block: var(--space-8);
+  }
+
+  .story__body {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ////////////////////////////////////// */
+/* Pull quote */
+/* ////////////////////////////////////// */
+
+.story__quote {
+  display: grid;
+  align-items: center;
+  min-height: 80svh;
+  padding-block: var(--space-12);
+}
+
+.story__quote-text {
+  grid-column: 2 / 12;
+  margin-left: 0;
+  font-size: var(--fs-pullquote);
+  line-height: var(--lh-tight);
+  text-align: center;
+}
+
+.story__quote-author {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin-top: var(--space-7);
+}
+
+@media (max-width: 600px) {
+  .story__quote {
+    min-height: 60svh;
+  }
+
+  .story__quote-text {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ////////////////////////////////////// */
+/* Photo pair */
+/* ////////////////////////////////////// */
+
+.story__pair {
+  padding-block: var(--space-10);
+}
+
+.story__pair-large {
+  grid-column: 1 / 8;
+}
+
+.story__pair-small {
+  grid-column: 10 / 13;
+  align-self: end;
+}
+
+.story__pair-image {
+  width: 100%;
+  aspect-ratio: var(--ratio-portrait);
+  object-fit: cover;
+}
+
+@media (max-width: 600px) {
+  .story__pair-large {
+    grid-column: 1 / -1;
+  }
+
+  .story__pair-small {
+    grid-column: 2 / -1;
+    margin-top: var(--space-8);
+  }
+}
+
+/* ////////////////////////////////////// */
+/* Next story */
+/* ////////////////////////////////////// */
+
+/* position: relative is the box the link's ::after fills */
+.story-next {
+  position: relative;
+  padding-block: var(--space-10) var(--space-12);
+}
+
+.story-next__label {
+  grid-column: 1 / 7;
+}
+
+.story-next__number {
+  grid-column: 7 / 13;
+  justify-self: end;
+}
+
+.story-next__title {
+  grid-column: 1 / 9;
+  margin-top: var(--space-6);
+  font-size: var(--fs-display-feature-sm);
+}
+
+/* Stretched link: the whole block is clickable, one tab stop */
+.story-next__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.story-next__link:focus-visible {
+  outline: none;
+}
+
+.story-next__link:focus-visible::after {
+  outline: var(--border-thick) solid var(--focus);
+  outline-offset: -6px;
+}
+
+.story-next__dek {
+  grid-column: 1 / 5;
+  margin-top: var(--space-6);
+  font-size: var(--fs-dek);
+  line-height: var(--lh-snug);
+}
+
+.story-next__image {
+  grid-column: 10 / 13;
+  grid-row: 2 / span 3;
+  align-self: start;
+  width: 100%;
+  margin-top: var(--space-6);
+  aspect-ratio: var(--ratio-print);
+  object-fit: cover;
+}
+
+.story-next__button {
+  grid-column: 1 / 5;
+  justify-self: start;
+  margin-top: var(--space-8);
+}
+
+@media (max-width: 1024px) {
+  .story-next__title {
+    grid-column: 1 / -1;
+  }
+
+  .story-next__dek {
+    grid-column: 1 / 8;
+  }
+
+  .story-next__image {
+    grid-column: 9 / 13;
+    grid-row: 3 / span 2;
+  }
+}
+
+@media (max-width: 600px) {
+  .story-next__label {
+    grid-column: 1 / 3;
+  }
+
+  .story-next__number {
+    grid-column: 3 / 5;
+  }
+
+  .story-next__dek,
+  .story-next__button {
+    grid-column: 1 / -1;
+  }
+
+  .story-next__image {
+    grid-column: 1 / 3;
+    grid-row: auto;
+  }
+}

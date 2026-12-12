@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Pipe Dreams — LOW END Issue 04</title>
+    <meta name="description" content="Dre Malone recorded a whole album in the boiler room under a Bushwick laundromat. The dryers set the tempo." />
+    <meta name="theme-color" content="#0b0b0b" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Host+Grotesk:wght@300;400;500;700&family=Space+Mono&display=swap"
+    />
+
+    <!-- Styles: reset → tokens → shared parts → this page -->
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/story.css" />
+
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+    <script defer src="js/main.js"></script>
+  </head>
+  <body data-page="story">
+    <a class="skip-link mono" href="#main">Skip to content</a>
+
+    <div class="cursor" aria-hidden="true" data-cursor></div>
+    <div class="transition" aria-hidden="true" data-transition>
+      <span class="display transition__title" data-transition-title></span>
+    </div>
+
+    <!-- Story pages have no hero, so the nav starts solid -->
+    <header class="nav is-solid" data-nav>
+      <a href="index.html" class="display nav__logo" data-transition-link="Issue 04">LOW END</a>
+      <nav class="nav__links mono" aria-label="Main">
+        <a href="index.html#stories">Stories</a>
+        <a href="index.html#vault">The Vault</a>
+        <a href="index.html#listings">Listings</a>
+        <a href="#about">About</a>
+      </nav>
+      <div class="nav__actions">
+        <button class="mono nav__motion" type="button" aria-pressed="false" data-motion-toggle>
+          <span class="nav__motion-dot" aria-hidden="true"></span>
+          Reduce motion
+        </button>
+        <button
+          class="mono nav__menu-button"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="menu"
+          aria-expanded="false"
+          data-menu-open
+        >
+          Menu
+        </button>
+      </div>
+    </header>
+
+    <dialog class="menu theme-ink" id="menu" aria-label="Menu" data-menu>
+      <div class="menu__inner grid">
+        <div class="menu__top">
+          <a href="index.html" class="display menu__logo">LOW END</a>
+          <span class="mono menu__title">Index</span>
+          <button class="mono menu__close" type="button" data-menu-close>Close</button>
+        </div>
+
+        <nav class="menu__nav" aria-label="Sections">
+          <ol class="menu__list">
+            <li>
+              <a class="menu__link" href="index.html#stories">
+                <span class="mono menu__number">01</span>
+                <span class="display menu__label">Stories</span>
+                <span class="mono menu__count">07 stories</span>
+              </a>
+            </li>
+            <li>
+              <a class="menu__link" href="index.html#vault">
+                <span class="mono menu__number">02</span>
+                <span class="display menu__label">The Vault</span>
+                <span class="mono menu__count">6 records</span>
+              </a>
+            </li>
+            <li>
+              <a class="menu__link" href="index.html#listings">
+                <span class="mono menu__number">03</span>
+                <span class="display menu__label">Listings</span>
+                <span class="mono menu__count">4 shows</span>
+              </a>
+            </li>
+            <li>
+              <a class="menu__link" href="index.html#news">
+                <span class="mono menu__number">04</span>
+                <span class="display menu__label">Newsletter</span>
+                <span class="mono menu__count">Weekly</span>
+              </a>
+            </li>
+            <li>
+              <a class="menu__link" href="#about">
+                <span class="mono menu__number">05</span>
+                <span class="display menu__label">About</span>
+                <span class="mono menu__count">Since 2024</span>
+              </a>
+            </li>
+          </ol>
+        </nav>
+
+        <aside class="menu__issue" aria-labelledby="menu-issue-title">
+          <span class="mono">Current issue</span>
+          <img class="menu__cover" src="assets/LE-4-800.jpg" alt="" width="800" height="533" loading="lazy" />
+          <p class="menu__issue-title" id="menu-issue-title">Issue 04: Basements</p>
+          <p class="menu__issue-text">
+            Seven stories from the rooms under Brooklyn where the music actually happens.
+          </p>
+          <a class="btn btn--paper mono menu__cta" href="index.html#news"
+            >Get the address <span aria-hidden="true">→</span></a
+          >
+        </aside>
+
+        <div class="menu__bottom mono">
+          <p>© 2026 LOW END · Brooklyn, NY</p>
+          <ul class="menu__social">
+            <li><a href="https://www.instagram.com/">Instagram</a></li>
+            <li><a href="index.html#news">Newsletter</a></li>
+            <li><a href="mailto:hello@lowend.example">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </dialog>
+
+    <main id="main">
+      <article class="story">
+        <!-- Header -->
+        <header class="story__header" id="top">
+          <div class="grid story__intro">
+            <a class="mono story__back" href="index.html#stories" data-transition-link="Issue 04"
+              ><span aria-hidden="true">←</span> Back to the issue</a
+            >
+            <span class="mono story__label">(01) Cover story — Bushwick</span>
+            <span class="mono story__number">Story 01 / 07</span>
+            <h1 class="display story__title story__title--long" data-split>Pipe Dreams</h1>
+            <p class="story__dek">Dre Malone recorded a whole album in the boiler room under a Bushwick laundromat. The dryers set the tempo.</p>
+            <div class="mono story__credits">
+              <p>Words: Liz Anderson</p>
+              <p>Photographs: Antonio Romero</p>
+            </div>
+          </div>
+          <!-- A <dl> is a list of label/value pairs: the right element for facts -->
+          <dl class="grid story__facts">
+            <div>
+              <dt class="mono">Issue</dt>
+              <dd>04 / Basements</dd>
+            </div>
+            <div>
+              <dt class="mono">Place</dt>
+              <dd>Knickerbocker Ave, Bushwick</dd>
+            </div>
+            <div>
+              <dt class="mono">Read</dt>
+              <dd>7 min</dd>
+            </div>
+            <div>
+              <dt class="mono">Photos</dt>
+              <dd>5</dd>
+            </div>
+          </dl>
+          <figure class="story__lead-media" data-hero-media>
+            <img
+              class="story__lead-image"
+              src="assets/LE-1.jpg"
+              srcset="assets/LE-1-800.jpg 800w, assets/LE-1.jpg 2400w"
+              sizes="100vw"
+              width="2400"
+              height="1591"
+              alt="A crowd packed into a dark room, one hand holding a microphone up above the heads." fetchpriority="high"
+            />
+            <figcaption class="mono grid story__lead-caption"><span>Album release night, under the laundromat.</span></figcaption>
+          </figure>
+        </header>
+
+        <!-- Standfirst and cast -->
+        <section class="grid story__opening" aria-label="Introduction">
+          <p class="story__standfirst" data-split>Dre Malone’s studio is a boiler room with a couch in it. Nobody has ever asked him to turn it down. He recorded all eleven tracks of his first album down here, between loads.</p>
+          <aside class="story__cast" aria-labelledby="cast-title">
+            <p class="mono" id="cast-title">(In the room)</p>
+            <ul class="story__cast-list">
+              <li><span class="story__cast-name">Dre Malone</span> <span class="mono">Rapper, producer</span></li>
+              <li><span class="story__cast-name">Lupe Ortiz</span> <span class="mono">Owner, Suds 24</span></li>
+              <li><span class="story__cast-name">The boiler</span> <span class="mono">Bass, mostly</span></li>
+              <li><span class="story__cast-name">Dryer no. 4</span> <span class="mono">Hi-hats</span></li>
+            </ul>
+          </aside>
+          <figure class="story__side">
+            <img
+              class="story__side-image"
+              src="assets/LE-12.jpg"
+              srcset="assets/LE-12-800.jpg 800w, assets/LE-12.jpg 1400w"
+              sizes="(max-width: 600px) 50vw, 25vw"
+              width="1400"
+              height="2114"
+              alt="A rapper in a hoodie sitting on graffiti-covered stairs." loading="lazy" data-parallax="0.9"
+            />
+            <figcaption class="mono figure__caption">The stairs down to the boiler room.</figcaption>
+          </figure>
+        </section>
+
+        <section class="grid story__part" id="part-1" aria-labelledby="part-1-title">
+          <div class="story__part-head">
+            <span class="mono">Part 1</span>
+            <h2 class="display story__part-title" id="part-1-title" data-split>The room</h2>
+          </div>
+          <div class="story__body" data-reveal>
+            <p>You get to Dre Malone’s studio through a laundromat on Knickerbocker Avenue. Past the folding table, through a door marked Staff, down eleven steps that ring like a snare when you walk on them.</p>
+            <p>The room is the size of a parking space. There is a boiler, a couch, a desk made from a door, and one good microphone hanging from a pipe on a shoelace.</p>
+            <p>“The landlord said I could use it if I kept an eye on the pressure gauge,” Malone says. “So technically I’m the building’s engineer.”</p>
+          </div>
+        </section>
+
+        <!-- Pull quote -->
+        <figure class="theme-accent story__quote" data-pin>
+          <div class="grid">
+            <blockquote class="display story__quote-text" data-split>
+              <p>“The dryers were already in 4/4. I just rapped on top.”</p>
+            </blockquote>
+            <figcaption class="mono story__quote-author">— Dre Malone</figcaption>
+          </div>
+        </figure>
+
+        <section class="grid story__part" id="part-2" aria-labelledby="part-2-title">
+          <div class="story__part-head">
+            <span class="mono">Part 2</span>
+            <h2 class="display story__part-title" id="part-2-title" data-split>The tempo</h2>
+          </div>
+          <div class="story__body" data-reveal>
+            <p>Upstairs, twelve dryers run from six in the morning until midnight. Down here you don’t hear them so much as feel them, a low thump through the ceiling that never quite stops.</p>
+            <p>Malone stopped fighting it after the first week. He measured the dryers with a metronome app. Most of them turn at around ninety beats a minute, which is close to where boom-bap lives.</p>
+            <p>“The dryers were already in 4/4,” he says. “I just rapped on top.” Number four is the loudest. On the album it plays the hi-hats.</p>
+          </div>
+        </section>
+
+        <!-- Photo pair -->
+        <div class="grid story__pair">
+          <figure class="story__pair-large">
+            <img
+              class="story__pair-image"
+              src="assets/LE-10.jpg"
+              srcset="assets/LE-10-800.jpg 800w, assets/LE-10.jpg 1320w"
+              sizes="(max-width: 600px) 100vw, 58vw"
+              width="1320"
+              height="1978"
+              alt="Dre Malone in a dark jacket standing against a brick wall." loading="lazy" data-reveal
+            />
+            <figcaption class="mono figure__caption">Dre Malone, between loads.</figcaption>
+          </figure>
+          <figure class="story__pair-small">
+            <img
+              class="story__pair-image"
+              src="assets/LE-7.jpg"
+              srcset="assets/LE-7-800.jpg 800w, assets/LE-7.jpg 1400w"
+              sizes="(max-width: 600px) 50vw, 25vw"
+              width="1400"
+              height="2009"
+              alt="A man pointing straight at the camera." loading="lazy" data-parallax="1.1"
+            />
+            <figcaption class="mono figure__caption">Lupe Ortiz’s regulars know the album by heart.</figcaption>
+          </figure>
+        </div>
+
+        <section class="grid story__part" id="part-3" aria-labelledby="part-3-title">
+          <div class="story__part-head">
+            <span class="mono">Part 3</span>
+            <h2 class="display story__part-title" id="part-3-title" data-split>The album</h2>
+          </div>
+          <div class="story__body" data-reveal>
+            <p>Lupe Ortiz, who owns the laundromat, heard the album before anyone else. Not on purpose. “I was folding sheets and I heard a man yelling about pipes,” she says. “I thought something broke.”</p>
+            <p>The record is called Spin Cycle. Eleven tracks, recorded between loads, mixed on headphones on the couch. Malone pressed two hundred copies and sold the first fifty from the folding table upstairs.</p>
+            <p>He still comes down most nights. The gauge still needs checking. “Nobody has ever asked me to turn it down,” he says. “Down here, I’m the quiet one.”</p>
+            <span class="story__end" aria-hidden="true"></span>
+          </div>
+        </section>
+
+      </article>
+
+      <!-- Next story: the whole block is one link -->
+      <section class="theme-ink story-next" aria-labelledby="next-title">
+        <div class="grid">
+          <span class="mono story-next__label">Next story</span>
+          <span class="mono story-next__number">Story 05 / 07</span>
+          <h2 class="display story-next__title" id="next-title">
+            <a class="story-next__link" href="stoop-talk.html" data-transition-link="Stoop Talk">Stoop Talk</a>
+          </h2>
+          <p class="story-next__dek">Six rappers, one stoop, one afternoon. An oral history of a Bed-Stuy summer.</p>
+          <img
+            class="story-next__image"
+            src="assets/LE-4-800.jpg"
+            width="800"
+            height="533"
+            alt=""
+            loading="lazy"
+          />
+          <span class="btn btn--accent mono story-next__button" aria-hidden="true">Read next →</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer theme-ink" id="about">
+      <div class="grid footer__grid">
+        <h2 class="visually-hidden">About LOW END</h2>
+        <p class="footer__blurb">
+          A magazine about Brooklyn’s underground. Published twice a year, in print and here.
+        </p>
+        <nav class="footer__nav footer__nav--index" aria-labelledby="footer-index">
+          <p class="mono footer__nav-title" id="footer-index">(Index)</p>
+          <ul class="footer__links">
+            <li><a href="index.html#stories">Stories</a></li>
+            <li><a href="index.html#vault">The Vault</a></li>
+            <li><a href="index.html#listings">Listings</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__nav footer__nav--follow" aria-labelledby="footer-follow">
+          <p class="mono footer__nav-title" id="footer-follow">(Follow)</p>
+          <ul class="footer__links">
+            <li><a href="https://www.instagram.com/">Instagram</a></li>
+            <li><a href="index.html#news">Newsletter</a></li>
+            <li><a href="mailto:hello@lowend.example">Contact</a></li>
+          </ul>
+        </nav>
+        <a class="mono footer__top" href="#top">Back to top <span aria-hidden="true">↑</span></a>
+        <p class="display footer__wordmark" aria-hidden="true" data-split>LOW END</p>
+        <ul class="mono footer__small">
+          <li>© 2026 LOW END</li>
+          <li>An invented magazine made for a portfolio project</li>
+          <li>Artists, venues and records are fictional</li>
+          <li>Photos: Unsplash and Pexels</li>
+        </ul>
+      </div>
+    </footer>
+  </body>
+</html>

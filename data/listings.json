@@ -5,7 +5,7 @@
     "event": "LOW END Issue 04 release party",
     "venue": "Basement on Myrtle, Bed-Stuy",
     "time": "10 PM",
-    "image": null,
+    "image": "assets/LE-1-800.jpg",
     "alt": ""
   },
   {
@@ -14,7 +14,7 @@
     "event": "Nia Vell: Fur and Feedback",
     "venue": "Unmarked door, Bushwick",
     "time": "11 PM",
-    "image": null,
+    "image": "assets/LE-19-800.jpg",
     "alt": ""
   },
   {
@@ -23,7 +23,7 @@
     "event": "Open cypher",
     "venue": "Laundromat lot, Crown Heights",
     "time": "8 PM",
-    "image": null,
+    "image": "assets/LE-20-800.jpg",
     "alt": ""
   },
   {
@@ -32,7 +32,7 @@
     "event": "Tape Hiss listening night",
     "venue": "Side B Records, Bushwick",
     "time": "7 PM",
-    "image": null,
+    "image": "assets/LE-3-800.jpg",
     "alt": ""
   }
 ]

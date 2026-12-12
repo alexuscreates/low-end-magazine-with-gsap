@@ -8,6 +8,7 @@
       name="description"
       content="LOW END is an invented magazine about Brooklyn’s underground hip hop scene. A portfolio project."
     />
+    <meta name="theme-color" content="#0b0b0b" />
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -17,10 +18,11 @@
       href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Host+Grotesk:wght@300;400;500;700&family=Space+Mono&display=swap"
     />
 
-    <!-- Styles: reset → tokens → main -->
+    <!-- Styles: reset → tokens → shared parts → this page -->
     <link rel="stylesheet" href="css/reset.css" />
     <link rel="stylesheet" href="css/tokens.css" />
     <link rel="stylesheet" href="css/main.css" />
+    <link rel="stylesheet" href="css/home.css" />
 
     <!-- Motion libraries (pinned versions). `defer` keeps them in order and
        runs them after the HTML is parsed. -->
@@ -42,52 +44,146 @@
     ></script>
     <script defer src="js/main.js"></script>
   </head>
-  <body>
-    <div class="cursor"></div>
+  <body data-page="home">
+    <!-- First thing a keyboard user reaches: jump past the nav -->
+    <a class="skip-link mono" href="#main">Skip to content</a>
+
+    <!-- Decorative layers that JS drives. Hidden from screen readers. -->
+    <div class="cursor" aria-hidden="true" data-cursor></div>
+    <div class="hover-preview" aria-hidden="true" data-hover-preview></div>
+    <div class="transition" aria-hidden="true" data-transition>
+      <span class="display transition__title" data-transition-title></span>
+    </div>
+
     <!-- Preloader -->
-    <div class="preloader" aria-hidden="true">
-      <div class="preloader-container">
+    <div class="preloader" aria-hidden="true" data-preloader>
+      <div class="preloader__inner">
         <span class="mono">Going downstairs…</span>
-        <span class="display preloader__count">000</span>
+        <span class="display preloader__count" data-preloader-count>000</span>
       </div>
     </div>
 
     <!-- Nav -->
-    <header class="nav">
+    <header class="nav" data-nav>
       <a href="#top" class="display nav__logo">LOW END</a>
-      <nav class="nav__links mono" aria-label="Sections">
+      <nav class="nav__links mono" aria-label="Main">
         <a href="#stories">Stories</a>
-        <a href="#crate">The Crate</a>
+        <a href="#vault">The Vault</a>
         <a href="#listings">Listings</a>
         <a href="#about">About</a>
       </nav>
-      <button
-        class="mono nav__menu-btn"
-        aria-expanded="false"
-        aria-controls="menu"
-      >
-        Menu
-      </button>
+      <div class="nav__actions">
+        <button
+          class="mono nav__motion"
+          type="button"
+          aria-pressed="false"
+          data-motion-toggle
+        >
+          <span class="nav__motion-dot" aria-hidden="true"></span>
+          Reduce motion
+        </button>
+        <button
+          class="mono nav__menu-button"
+          type="button"
+          aria-haspopup="dialog"
+          aria-controls="menu"
+          aria-expanded="false"
+          data-menu-open
+        >
+          Menu
+        </button>
+      </div>
     </header>
 
-    <!-- Menu (open state) -->
-    <div
-      class="menu theme-ink"
-      id="menu"
-      role="dialog"
-      aria-modal="true"
-      aria-label="Menu"
-      hidden
-    >
-      <!-- TODO: top bar (logo, "Index", Close button) -->
-      <!-- TODO: numbered link list (01 Stories … 05 About), each with a count -->
-      <!-- TODO: current issue card + "Get the address." sign-up -->
-    </div>
+    <!-- Menu: a native <dialog>. showModal() traps focus, closes on Esc and
+         makes the rest of the page inert, so JS only has to animate it. -->
+    <dialog class="menu theme-ink" id="menu" aria-label="Menu" data-menu>
+      <div class="menu__inner grid">
+        <div class="menu__top">
+          <a href="#top" class="display menu__logo">LOW END</a>
+          <span class="mono menu__title">Index</span>
+          <button class="mono menu__close" type="button" data-menu-close>
+            Close
+          </button>
+        </div>
 
-    <main>
+        <nav class="menu__nav" aria-label="Sections">
+          <ol class="menu__list">
+            <li>
+              <a class="menu__link" href="#stories">
+                <span class="mono menu__number">01</span>
+                <span class="display menu__label">Stories</span>
+                <span class="mono menu__count">07 stories</span>
+              </a>
+            </li>
+            <li>
+              <a class="menu__link" href="#vault">
+                <span class="mono menu__number">02</span>
+                <span class="display menu__label">The Vault</span>
+                <span class="mono menu__count">6 records</span>
+              </a>
+            </li>
+            <li>
+              <a class="menu__link" href="#listings">
+                <span class="mono menu__number">03</span>
+                <span class="display menu__label">Listings</span>
+                <span class="mono menu__count">4 shows</span>
+              </a>
+            </li>
+            <li>
+              <a class="menu__link" href="#news">
+                <span class="mono menu__number">04</span>
+                <span class="display menu__label">Newsletter</span>
+                <span class="mono menu__count">Weekly</span>
+              </a>
+            </li>
+            <li>
+              <a class="menu__link" href="#about">
+                <span class="mono menu__number">05</span>
+                <span class="display menu__label">About</span>
+                <span class="mono menu__count">Since 2024</span>
+              </a>
+            </li>
+          </ol>
+        </nav>
+
+        <aside class="menu__issue" aria-labelledby="menu-issue-title">
+          <span class="mono">Current issue</span>
+          <img
+            class="menu__cover"
+            src="assets/LE-4-800.jpg"
+            alt=""
+            width="800"
+            height="533"
+            loading="lazy"
+          />
+          <p class="menu__issue-title" id="menu-issue-title">
+            Issue 04: Basements
+          </p>
+          <p class="menu__issue-text">
+            Seven stories from the rooms under Brooklyn where the music actually
+            happens.
+          </p>
+          <a class="btn btn--paper mono menu__cta" href="#news"
+            >Get the address <span aria-hidden="true">→</span></a
+          >
+        </aside>
+
+        <div class="menu__bottom mono">
+          <p>© 2026 LOW END · Brooklyn, NY</p>
+          <ul class="menu__social">
+            <li><a href="https://www.instagram.com/">Instagram</a></li>
+            <li><a href="#news">Newsletter</a></li>
+            <li><a href="mailto:hello@lowend.example">Contact</a></li>
+          </ul>
+        </div>
+      </div>
+    </dialog>
+
+    <main id="main">
       <!-- 01 Hero -->
-      <section class="hero theme-ink" id="top">
-        <div class="hero__media">
+      <section class="hero theme-ink" id="top" aria-labelledby="hero-title">
+        <div class="hero__media" data-hero-media>
           <video
             class="hero__video"
             src="assets/hero-video.mp4"
@@ -98,95 +194,112 @@
             muted
             loop
             playsinline
-            preload="auto"
+            preload="metadata"
             aria-hidden="true"
+            data-hero-video
           ></video>
         </div>
 
         <div class="hero__overlay" aria-hidden="true"></div>
         <div class="hero__content">
+          <h1 class="visually-hidden" id="hero-title">
+            LOW END, Issue 04: Basements
+          </h1>
           <span class="mono hero__subtext"
             >(01) Issue 04 / Basements / Winter 2026</span
           >
           <div class="hero__bottom">
-            <p class="hero__intro">
+            <p class="hero__intro" data-split>
               LOW END is a magazine about Brooklyn’s underground hip hop scene.
               Issue 04 goes down the stairs, into the basements where the music
               actually happens.
             </p>
             <div class="hero__meta mono">
-              <button class="hero__sound-button" aria-pressed="false">
-                <span class="hero__dot"></span>
-                Sound off
+              <!-- Moving video needs a pause control (WCAG 2.2.2).
+                   aria-pressed="true" means the reel is paused. -->
+              <button
+                class="hero__video-button"
+                type="button"
+                aria-pressed="false"
+                data-video-toggle
+              >
+                <span class="hero__dot" aria-hidden="true"></span>
+                Pause reel
               </button>
-
               <p>Reel: Open Cypher, Crown Heights</p>
-
-              <p>scroll <span aria-hidden="true">↓</span></p>
+              <p aria-hidden="true">Scroll ↓</p>
             </div>
           </div>
         </div>
       </section>
 
       <!-- 02 Cover story -->
-      <section class="section" id="cover">
-        <article class="cover__story">
-          <div class="grid">
-            <div class="cover__left">
-              <a href="#" class="cover__image-link">
-                <img
-                  width="1320"
-                  height="1978"
-                  src="./assets/LE-10.jpg"
-                  alt="Dre Malone crouched in a camo tee and wide jeans."
-                  class="cover__left-image"
-                  loading="lazy"
-                />
-              </a>
-              <div class="cover__headline">
-                <h2 class="display cover__heading">
-                  Pipe Dreams: <br />Dre Malone
-                </h2>
-              </div>
-            </div>
-            <div class="cover__right">
-              <span class="mono cover__subtext"
-                >(01) Cover story: Pipe Dreams</span
+      <section class="section" id="cover" aria-labelledby="cover-title">
+        <article class="grid cover">
+          <div class="cover__left">
+            <!-- Same page as the button below, so this copy is skipped by
+                 keyboard and screen readers (one tab stop per story). -->
+            <a
+              href="pipe-dreams.html"
+              class="cover__image-link"
+              tabindex="-1"
+              aria-hidden="true"
+              data-transition-link="Pipe Dreams"
+            >
+              <img
+                class="cover__left-image"
+                src="assets/LE-10.jpg"
+                srcset="assets/LE-10-800.jpg 800w, assets/LE-10.jpg 1320w"
+                sizes="(max-width: 600px) 100vw, 46vw"
+                width="1320"
+                height="1978"
+                alt=""
+                loading="lazy"
+                data-reveal
+              />
+            </a>
+            <h2 class="display cover__heading" id="cover-title" data-split>
+              Pipe Dreams: <br />Dre Malone
+            </h2>
+          </div>
+          <div class="cover__right">
+            <span class="mono cover__subtext">(01) Cover story: Pipe Dreams</span>
+            <div class="cover__media-right">
+              <blockquote class="display cover__quote">
+                <p>“Nobody has ever asked me to turn it down.”</p>
+              </blockquote>
+              <img
+                class="cover__media-image"
+                src="assets/LE-9.jpg"
+                width="640"
+                height="960"
+                alt="A black and white photo of two men making music in a recording studio."
+                loading="lazy"
+                data-parallax="0.9"
+              />
+              <p class="cover__lead">
+                Dre Malone’s studio is a boiler room with a couch in it. The
+                dryers upstairs set the tempo, he says. He recorded all eleven
+                tracks of his first album down here, between loads.
+              </p>
+              <a
+                href="pipe-dreams.html"
+                class="btn btn--accent mono cover__button"
+                data-transition-link="Pipe Dreams"
+                >Read the story <span aria-hidden="true">→</span></a
               >
-              <div class="cover__media-right">
-                <blockquote class="cover__quote">
-                  “Nobody has ever asked me to turn it down.”
-                </blockquote>
-                <img
-                  width="640"
-                  height="960"
-                  src="./assets/LE-9.jpg"
-                  alt="a black and white photo of two men making music in a recording studio"
-                  class="cover__media-image"
-                  loading="lazy"
-                />
-
-                <p class="cover__lead">
-                  Dre Malone’s studio is a boiler room with a couch in it. The
-                  dryers upstairs set the tempo, he says. He recorded all eleven
-                  tracks of his first album down here, between loads.
-                </p>
-                <a href="#" class="btn mono cover__button"
-                  >read the story <span aria-hidden="true">→</span></a
-                >
-                <span class="cover__page-number mono">06</span>
-              </div>
+              <span class="cover__page-number mono" aria-hidden="true">06</span>
             </div>
           </div>
         </article>
       </section>
 
       <!-- 03 Issue spread -->
-      <section class="section" id="spread">
+      <section class="section" id="spread" aria-labelledby="spread-title">
         <div class="spread__grid grid">
           <span class="mono spread__label-left">(02) In this issue</span>
           <span class="mono spread__label-right">Issue 04 / 07 stories</span>
-          <h2 class="spread__statement">
+          <h2 class="spread__statement" id="spread-title">
             <span class="spread__statement-line spread__statement-top"
               >Rooms,</span
             >
@@ -200,15 +313,22 @@
             where Brooklyn’s underground actually happens.
           </p>
 
-          <a href="#" class="spread__lead-story">
+          <a
+            href="pipe-dreams.html"
+            class="spread__lead-story"
+            data-transition-link="Pipe Dreams"
+          >
             <figure class="spread__figure">
               <div class="spread__media">
                 <img
+                  src="assets/LE-17.jpg"
+                  srcset="assets/LE-17-800.jpg 800w, assets/LE-17.jpg 1400w"
+                  sizes="(max-width: 600px) 100vw, 54vw"
                   width="1400"
                   height="933"
+                  alt="A rapper in a white ski mask holding a microphone."
                   loading="lazy"
-                  src="./assets/LE-17.jpg"
-                  alt="A rapper in a white ski mask holding a microphone"
+                  data-reveal
                 />
               </div>
               <figcaption class="spread__lead-caption mono">
@@ -219,21 +339,25 @@
           </a>
 
           <div class="spread__aside">
-            <div class="spread__column-1">
+            <div class="spread__column spread__column--first">
               <p class="spread__article">
                 Basements, boiler rooms, a laundromat lot and one unmarked door
                 in Bushwick. Each story starts with the room, then the people
                 who fill it.
               </p>
-              <a href="#" class="spread__print">
+              <a
+                href="stoop-talk.html"
+                class="spread__print"
+                data-transition-link="Stoop Talk"
+              >
                 <figure>
                   <img
                     class="spread__img"
-                    width="1400"
-                    height="2100"
+                    src="assets/LE-6-800.jpg"
+                    width="800"
+                    height="1200"
+                    alt="A man in a yellow sweater sitting outside on a concrete wall."
                     loading="lazy"
-                    src="./assets/LE-6.jpg"
-                    alt="A man in a yellow sweater sitting outside on a concrete wall"
                   />
                   <figcaption class="figure__caption mono">
                     Stoop Talk, Bed-Stuy
@@ -241,45 +365,54 @@
                 </figure>
               </a>
             </div>
-            <div class="spread__column-2">
+            <div class="spread__column spread__column--second">
               <p class="spread__article">
                 Nia Vell runs a monthly party with one speaker, no permit and a
                 line around the block. In Crown Heights, the youngest producers
                 are buying cassettes again. And on a bench off Fulton, two
                 friends are writing the next record on their phones.
               </p>
-              <a href="#" class="spread__print">
-                <figure>
-                  <img
-                    class="spread__img"
-                    width="1400"
-                    height="2100"
-                    loading="lazy"
-                    src="./assets/LE-11.jpg"
-                    alt="Two men in track suits sitting outside on a bench"
-                  />
-                  <figcaption class="figure__caption mono">
-                    Fulton Loop, 2026
-                  </figcaption>
-                </figure>
-              </a>
+              <!-- Fulton Loop has no page yet, so it's a figure, not a link -->
+              <figure class="spread__print">
+                <img
+                  class="spread__img"
+                  src="assets/LE-11-800.jpg"
+                  width="800"
+                  height="1200"
+                  alt="Two men in tracksuits sitting outside on a bench."
+                  loading="lazy"
+                />
+                <figcaption class="figure__caption mono">
+                  Fulton Loop, 2026
+                </figcaption>
+              </figure>
             </div>
           </div>
         </div>
       </section>
 
       <!-- 04 Story index -->
-      <section class="section" id="stories">
+      <section class="section" id="stories" aria-labelledby="stories-title">
         <div class="grid">
           <span class="mono stories__label">(03) The index — 07 stories</span>
-          <h2 class="display stories__heading">The index</h2>
+          <h2 class="display stories__heading" id="stories-title" data-split>
+            The index
+          </h2>
           <p class="stories__intro">
             Hover a story to preview it. Click to read. Seven rooms, seven
             stories, one staircase.
           </p>
+          <!-- STATIC ROWS: for styling. renderStories() replaces them with
+               rows built from data/stories.json. Stories without a page use
+               an <a> with no href: a "placeholder link" that isn't focusable
+               or clickable, so there are no dead links. -->
           <ul class="stories__list" data-list="stories">
-            <li class="story-row">
-              <a class="story-row__link" href="#">
+            <li class="story-row" data-preview="assets/LE-10-800.jpg">
+              <a
+                class="story-row__link"
+                href="pipe-dreams.html"
+                data-transition-link="Pipe Dreams"
+              >
                 <span class="mono story-row__number">01</span>
                 <h3 class="display story-row__title">Pipe Dreams</h3>
                 <p class="story-row__dek">
@@ -290,10 +423,8 @@
                 <span class="story-row__arrow" aria-hidden="true">→</span>
               </a>
             </li>
-            <!-- STATIC ROWS 02–07: for styling only. Delete them (and row 01)
-                 once renderStories() builds the list from stories.json. -->
-            <li class="story-row">
-              <a class="story-row__link" href="#">
+            <li class="story-row" data-preview="assets/LE-19-800.jpg">
+              <a class="story-row__link">
                 <span class="mono story-row__number">02</span>
                 <h3 class="display story-row__title">Fur and Feedback</h3>
                 <p class="story-row__dek">
@@ -304,8 +435,8 @@
                 <span class="story-row__arrow" aria-hidden="true">→</span>
               </a>
             </li>
-            <li class="story-row">
-              <a class="story-row__link" href="#">
+            <li class="story-row" data-preview="assets/LE-1-800.jpg">
+              <a class="story-row__link">
                 <span class="mono story-row__number">03</span>
                 <h3 class="display story-row__title">Hands Up</h3>
                 <p class="story-row__dek">
@@ -317,36 +448,36 @@
                 <span class="story-row__arrow" aria-hidden="true">→</span>
               </a>
             </li>
-            <li class="story-row">
-              <a class="story-row__link" href="#">
+            <li class="story-row" data-preview="assets/LE-3-800.jpg">
+              <a class="story-row__link">
                 <span class="mono story-row__number">04</span>
                 <h3 class="display story-row__title">Tape Hiss</h3>
                 <p class="story-row__dek">
                   Why the youngest producers in Crown Heights are buying
                   cassettes again.
                 </p>
-                <span class="mono story-row__meta"
-                  >Crown Heights / Culture</span
-                >
+                <span class="mono story-row__meta">Crown Heights / Culture</span>
                 <span class="story-row__arrow" aria-hidden="true">→</span>
               </a>
             </li>
-            <li class="story-row">
-              <a class="story-row__link" href="#">
+            <li class="story-row" data-preview="assets/LE-4-800.jpg">
+              <a
+                class="story-row__link"
+                href="stoop-talk.html"
+                data-transition-link="Stoop Talk"
+              >
                 <span class="mono story-row__number">05</span>
                 <h3 class="display story-row__title">Stoop Talk</h3>
                 <p class="story-row__dek">
                   Six rappers, one stoop, one afternoon. An oral history of a
                   Bed-Stuy summer.
                 </p>
-                <span class="mono story-row__meta"
-                  >Bed-Stuy / Oral history</span
-                >
+                <span class="mono story-row__meta">Bed-Stuy / Oral history</span>
                 <span class="story-row__arrow" aria-hidden="true">→</span>
               </a>
             </li>
-            <li class="story-row">
-              <a class="story-row__link" href="#">
+            <li class="story-row" data-preview="assets/LE-12-800.jpg">
+              <a class="story-row__link">
                 <span class="mono story-row__number">06</span>
                 <h3 class="display story-row__title">Last Train J</h3>
                 <p class="story-row__dek">
@@ -357,8 +488,8 @@
                 <span class="story-row__arrow" aria-hidden="true">→</span>
               </a>
             </li>
-            <li class="story-row">
-              <a class="story-row__link" href="#">
+            <li class="story-row" data-preview="assets/LE-9.jpg">
+              <a class="story-row__link">
                 <span class="mono story-row__number">07</span>
                 <h3 class="display story-row__title">The Setup</h3>
                 <p class="story-row__dek">
@@ -370,11 +501,10 @@
             </li>
           </ul>
         </div>
-        <!-- The stamp renderStories() copies once per story. Keep its classes
-             in sync with the rows above if you rename anything while styling. -->
+        <!-- The stamp renderStories() copies once per story -->
         <template id="story-row-template">
           <li class="story-row">
-            <a class="story-row__link" href="#">
+            <a class="story-row__link">
               <span class="mono story-row__number"></span>
               <h3 class="display story-row__title"></h3>
               <p class="story-row__dek"></p>
@@ -386,47 +516,47 @@
       </section>
 
       <!-- 05 Feature: Stoop Talk -->
-      <section class="section" id="stoop">
+      <section class="section" id="stoop" aria-labelledby="stoop-title">
         <div class="grid">
           <span class="mono stoop__label-left"
             >(04) Oral history — Bed-Stuy</span
           >
           <span class="mono stoop__label-right">Story 05 / 07</span>
-          <h2 class="stoop__heading display">Stoop Talk</h2>
+          <h2 class="stoop__heading display" id="stoop-title" data-split>
+            Stoop Talk
+          </h2>
           <div class="stoop__meta">
             <p class="stoop__lead">
               Six rappers, one stoop, one afternoon. An oral history of a
               Bed-Stuy summer.
             </p>
-            <div class="stoop__credit">
-              <p class="stoop__credit-words mono">Words: Liz Anderson</p>
-              <p class="stoop__credit-photos mono">
-                Photographer: Antonio Romero
-              </p>
+            <div class="stoop__credit mono">
+              <p>Words: Liz Anderson</p>
+              <p>Photographer: Antonio Romero</p>
             </div>
           </div>
-          <div class="stoop__media">
+          <figure class="stoop__media">
             <img
-              height="933"
-              width="1400"
-              loading="lazy"
-              src="./assets/LE-4.jpg"
-              alt="Five rappers in sunglasses posing in front of a car at night."
               class="stoop__image"
+              src="assets/LE-4.jpg"
+              srcset="assets/LE-4-800.jpg 800w, assets/LE-4.jpg 1400w"
+              sizes="(max-width: 600px) 100vw, 54vw"
+              width="1400"
+              height="933"
+              alt="Five rappers in sunglasses posing in front of a car at night."
+              loading="lazy"
+              data-parallax="1.1"
             />
-          </div>
-          <span class="stoop__caption mono"
-            >Stoop Talk, Bed-Stuy, summer 2026.</span
-          >
+          </figure>
+          <p class="stoop__caption mono">Stoop Talk, Bed-Stuy, summer 2026.</p>
 
-          <div class="stoop__column-1">
+          <div class="stoop__column stoop__column--first">
             <p>
               <strong>KOFI AMES:</strong>
               It started because the super locked the basement. We had the
               speaker, we had the mic, we didn’t have a room. So we carried
               everything up the stairs and set it on the stoop.
             </p>
-
             <p>
               <strong>MARCY RHODES:</strong>
               Nobody planned it. Kofi plugged into the hallway outlet with an
@@ -434,39 +564,42 @@
               there were thirty people on the sidewalk.
             </p>
           </div>
-          <div class="stoop__column-2">
+          <div class="stoop__column stoop__column--second">
             <p>
               <strong>DRE MALONE:</strong>
               I came for twenty minutes. I left at midnight. Everybody got one
               verse, then you passed the mic down a step. If you were on the top
               step, you were next.
             </p>
-
             <p>
               <strong>NIA VELL:</strong>
               The rule was simple. No beats from the internet. If you rapped,
               you rapped over something somebody on that block made.
             </p>
           </div>
-          <a href="#" class="btn mono stoop__button"
+          <a
+            href="stoop-talk.html"
+            class="btn btn--accent mono stoop__button"
+            data-transition-link="Stoop Talk"
             >Read the full story <span aria-hidden="true">→</span></a
           >
         </div>
       </section>
 
       <!-- 05b Pinned quote -->
-      <section class="section" id="quote">
+      <section class="section quote" id="quote" data-pin>
         <figure class="grid quote__figure">
-          <blockquote class="display quote__quote">
+          <blockquote class="display quote__quote" data-split>
             <p>“The stoop was the studio. The block was the label.”</p>
           </blockquote>
           <figcaption class="mono quote__author">— Marcy Rhodes</figcaption>
         </figure>
       </section>
 
-      <section class="section stoop-continued">
+      <!-- 05c Stoop Talk, continued -->
+      <section class="section stoop-continued" aria-label="Stoop Talk, continued">
         <div class="grid stoop-continued__grid">
-          <div class="stoop-continued__column">
+          <div class="stoop-continued__column stoop-continued__column--first">
             <p>
               <strong>KOFI AMES:</strong>
               The neighbors were the first audience. Miss Pearl on the second
@@ -479,7 +612,7 @@
               sold them on the same steps.
             </p>
           </div>
-          <div class="stoop-continued__column">
+          <div class="stoop-continued__column stoop-continued__column--second">
             <p>
               <strong>DRE MALONE:</strong>
               People ask where the scene is. It’s not a venue. It’s whoever has
@@ -490,14 +623,15 @@
               We still go back. Different stoop now. Same rule.
             </p>
           </div>
-          <figure class="stoop-continued__media-large grid">
+          <figure class="stoop-continued__media-large">
             <img
               class="stoop-continued__image"
-              height="2098"
-              width="1400"
+              src="assets/LE-8-800.jpg"
+              width="800"
+              height="1193"
+              alt="A woman in a fur coat showing off her diamond chain."
               loading="lazy"
-              src="./assets/LE-8.jpg"
-              alt="a girl in a fur coat showing off her diamond chain"
+              data-parallax="0.9"
             />
             <figcaption class="mono stoop-continued__caption">
               Nia Vell, two steps from the top.
@@ -506,71 +640,432 @@
           <figure class="stoop-continued__media-small">
             <img
               class="stoop-continued__image"
-              height="2098"
-              width="1400"
+              src="assets/LE-2-800.jpg"
+              width="800"
+              height="1200"
+              alt="A man sitting on a pole, making a hand gesture."
               loading="lazy"
-              src="./assets/LE-2.jpg"
-              alt="a man sitting on a pole making a gesture"
+              data-parallax="1.15"
             />
-            <figcaption
-              class="mono stoop-continued__caption media__caption-small"
-            >
+            <figcaption class="mono stoop-continued__caption">
               Stoop Talk, the tape. 40 copies.
             </figcaption>
           </figure>
-          <a href="#" class="mono stoop-continued__link"
+          <a
+            href="stoop-talk.html#part-2"
+            class="mono stoop-continued__link"
+            data-transition-link="Stoop Talk"
             >Continue reading <span aria-hidden="true">→</span></a
           >
         </div>
       </section>
 
-      <!-- Marquee -->
-
-      <div class="marquee theme-ink">
+      <!-- Marquee: the real sentence is for screen readers; the moving copy
+           is decorative and hidden from them. -->
+      <div class="marquee theme-ink" data-marquee>
         <p class="visually-hidden">
           Next show: December 19, Basement on Myrtle, Bed-Stuy. LOW END Issue 04
           release party, 10 PM.
         </p>
         <!-- prettier-ignore -->
-        <div class="marquee__track display" aria-hidden="true">
-  <span class="marquee__item">Next show Dec 19  /  Basement on Myrtle, Bed-Stuy  /  LOW END Issue 04 release party  /  10 PM  /  </span>
-  <span class="marquee__item">Next show Dec 19  /  Basement on Myrtle, Bed-Stuy  /  LOW END Issue 04 release party  /  10 PM  /  </span>
-</div>
+        <div class="marquee__track display" aria-hidden="true" data-marquee-track>
+          <span class="marquee__item">Next show Dec 19  /  Basement on Myrtle, Bed-Stuy  /  LOW END Issue 04 release party  /  10 PM  /  </span>
+          <span class="marquee__item">Next show Dec 19  /  Basement on Myrtle, Bed-Stuy  /  LOW END Issue 04 release party  /  10 PM  /  </span>
+        </div>
       </div>
 
-      <!-- 06 The Crate -->
-      <section class="section" id="crate">
+      <!-- 05d Graffiti wall (horizontal scroll): yours to build. It goes
+           here, between the marquee and The Vault. -->
+
+      <!-- 06 The Vault -->
+      <section class="section theme-accent" id="vault" aria-labelledby="vault-title">
         <div class="grid">
-          <!-- TODO: "The Crate" heading, dek, "Listen to the mix" button -->
+          <span class="mono vault__label">(06) The Vault</span>
+          <span class="mono vault__count">Mix 04 / 6 records</span>
+          <h2 class="display vault__heading" id="vault-title" data-split>
+            The Vault
+          </h2>
+          <div class="vault__intro">
+            <p class="vault__dek">
+              Six records DJ Loam never leaves the house without.
+            </p>
+            <!-- An action, not a page change, so it's a <button> -->
+            <button class="btn btn--ink mono vault__button" type="button" data-play-mix>
+              Listen to the mix <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <!-- STATIC RECORDS: for styling. renderVault() replaces them with
+               records built from data/vault.json. -->
+          <ul class="vault__list" data-list="vault">
+            <li class="record">
+              <button class="record__button" type="button" data-record>
+                <span class="record__sleeve">
+                  <img
+                    class="record__image"
+                    src="assets/LE-13-800.jpg"
+                    width="800"
+                    height="1000"
+                    alt="A young man in a white hoodie and sunglasses sitting on a stool in a bare studio."
+                    loading="lazy"
+                  />
+                  <span class="record__vinyl" aria-hidden="true"></span>
+                </span>
+                <span class="mono record__catalog">LE-041</span>
+                <span class="display record__title">Myrtle Ave Dub</span>
+                <span class="record__artist">Kofi Ames</span>
+              </button>
+            </li>
+            <li class="record">
+              <button class="record__button" type="button" data-record>
+                <span class="record__sleeve">
+                  <img
+                    class="record__image"
+                    src="assets/LE-14-800.jpg"
+                    width="800"
+                    height="999"
+                    alt="A rapper in sunglasses and a denim jacket pointing at the camera, a big chain around his neck."
+                    loading="lazy"
+                  />
+                  <span class="record__vinyl" aria-hidden="true"></span>
+                </span>
+                <span class="mono record__catalog">LE-038</span>
+                <span class="display record__title">Boiler Heat</span>
+                <span class="record__artist">Dre Malone</span>
+              </button>
+            </li>
+            <li class="record">
+              <button class="record__button" type="button" data-record>
+                <span class="record__sleeve">
+                  <img
+                    class="record__image"
+                    src="assets/LE-15-800.jpg"
+                    width="800"
+                    height="1120"
+                    alt="Close-up of a rapper in round glasses biting a gold chain."
+                    loading="lazy"
+                  />
+                  <span class="record__vinyl" aria-hidden="true"></span>
+                </span>
+                <span class="mono record__catalog">LE-035</span>
+                <span class="display record__title">Side B Prayer</span>
+                <span class="record__artist">The Halsey Street Choir</span>
+              </button>
+            </li>
+            <li class="record">
+              <button class="record__button" type="button" data-record>
+                <span class="record__sleeve">
+                  <img
+                    class="record__image"
+                    src="assets/LE-16-800.jpg"
+                    width="800"
+                    height="1065"
+                    alt="A rapper in a cap and a Brooklyn jersey holding a mic on an outdoor stage."
+                    loading="lazy"
+                  />
+                  <span class="record__vinyl" aria-hidden="true"></span>
+                </span>
+                <span class="mono record__catalog">LE-031</span>
+                <span class="display record__title">Fulton Loop</span>
+                <span class="record__artist">Two Benches</span>
+              </button>
+            </li>
+            <li class="record">
+              <button class="record__button" type="button" data-record>
+                <span class="record__sleeve">
+                  <img
+                    class="record__image"
+                    src="assets/LE-18-800.jpg"
+                    width="800"
+                    height="1200"
+                    alt="A rapper in silhouette with a mic against red stage smoke."
+                    loading="lazy"
+                  />
+                  <span class="record__vinyl" aria-hidden="true"></span>
+                </span>
+                <span class="mono record__catalog">LE-027</span>
+                <span class="display record__title">Low Ceilings</span>
+                <span class="record__artist">Nia Vell</span>
+              </button>
+            </li>
+            <li class="record">
+              <button class="record__button" type="button" data-record>
+                <span class="record__sleeve">
+                  <img
+                    class="record__image"
+                    src="assets/LE-20-800.jpg"
+                    width="800"
+                    height="1066"
+                    alt="A rapper on a club stage under spotlights, the crowd’s hands raised in front of him."
+                    loading="lazy"
+                  />
+                  <span class="record__vinyl" aria-hidden="true"></span>
+                </span>
+                <span class="mono record__catalog">LE-022</span>
+                <span class="display record__title">Last Train J</span>
+                <span class="record__artist">Marcy Rhodes</span>
+              </button>
+            </li>
+          </ul>
         </div>
-        <!-- Records get built from data/crate.json -->
-        <div class="crate" data-list="crate"></div>
+
+        <template id="record-template">
+          <li class="record">
+            <button class="record__button" type="button" data-record>
+              <span class="record__sleeve">
+                <img class="record__image" alt="" loading="lazy" />
+                <span class="record__vinyl" aria-hidden="true"></span>
+              </span>
+              <span class="mono record__catalog"></span>
+              <span class="display record__title"></span>
+              <span class="record__artist"></span>
+            </button>
+          </li>
+        </template>
+
+        <!-- Now playing bar. Hidden until a record is played. JS sets
+             data-state="playing" or "paused" and swaps the button's label. -->
+        <div class="player theme-ink" data-player data-state="paused" hidden>
+          <button
+            class="player__toggle"
+            type="button"
+            aria-label="Play"
+            data-player-toggle
+          >
+            <svg class="player__icon player__icon--play" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" focusable="false">
+              <path d="M1 0l13 8-13 8z" fill="currentColor" />
+            </svg>
+            <svg class="player__icon player__icon--pause" width="14" height="16" viewBox="0 0 14 16" aria-hidden="true" focusable="false">
+              <path d="M1 0h4v16H1zM9 0h4v16H9z" fill="currentColor" />
+            </svg>
+          </button>
+          <p class="mono player__now" aria-live="polite">
+            <span class="visually-hidden">Now playing:</span>
+            <span data-player-title>Myrtle Ave Dub — Kofi Ames</span>
+          </p>
+          <span class="player__bar" aria-hidden="true">
+            <span class="player__progress" data-player-progress></span>
+          </span>
+          <span class="mono player__note">Demo · no audio</span>
+          <button class="mono player__close" type="button" data-player-close>
+            Close
+          </button>
+        </div>
       </section>
 
       <!-- 07 Listings -->
-      <section class="section" id="listings">
+      <section class="section" id="listings" aria-labelledby="listings-title">
         <div class="grid">
-          <!-- TODO: "Listings" heading and intro -->
+          <span class="mono listings__label">(07) Listings</span>
+          <span class="mono listings__count">4 shows / Dec–Jan</span>
+          <h2 class="display listings__heading" id="listings-title" data-split>
+            Listings
+          </h2>
+          <p class="listings__intro">
+            Where to be this month. Addresses go out the day of the show. Sign
+            up for the list.
+          </p>
+          <!-- STATIC ROWS: for styling. renderListings() replaces them.
+               The event name is the link; its ::after stretches over the
+               whole row, so the row is one big click target but only one
+               tab stop. -->
+          <ul class="listings__list" data-list="listings">
+            <li class="show">
+              <time class="display show__date" datetime="2026-12-19">Dec 19</time>
+              <h3 class="show__name">
+                <a class="show__link" href="#news"
+                  >LOW END Issue 04 release party<span class="visually-hidden"
+                    >, get the address</span
+                  ></a
+                >
+              </h3>
+              <p class="show__venue">Basement on Myrtle, Bed-Stuy</p>
+              <p class="mono show__time">10 PM</p>
+              <span class="mono show__rsvp" aria-hidden="true"
+                >Get the address →</span
+              >
+              <img
+                class="show__image"
+                src="assets/LE-1-800.jpg"
+                width="800"
+                height="530"
+                alt=""
+                loading="lazy"
+              />
+              <span class="show__arrow" aria-hidden="true">→</span>
+            </li>
+            <li class="show">
+              <time class="display show__date" datetime="2026-12-21">Dec 21</time>
+              <h3 class="show__name">
+                <a class="show__link" href="#news"
+                  >Nia Vell: Fur and Feedback<span class="visually-hidden"
+                    >, get the address</span
+                  ></a
+                >
+              </h3>
+              <p class="show__venue">Unmarked door, Bushwick</p>
+              <p class="mono show__time">11 PM</p>
+              <span class="mono show__rsvp" aria-hidden="true"
+                >Get the address →</span
+              >
+              <img
+                class="show__image"
+                src="assets/LE-19-800.jpg"
+                width="800"
+                height="1200"
+                alt=""
+                loading="lazy"
+              />
+              <span class="show__arrow" aria-hidden="true">→</span>
+            </li>
+            <li class="show">
+              <time class="display show__date" datetime="2026-12-27">Dec 27</time>
+              <h3 class="show__name">
+                <a class="show__link" href="#news"
+                  >Open cypher<span class="visually-hidden"
+                    >, get the address</span
+                  ></a
+                >
+              </h3>
+              <p class="show__venue">Laundromat lot, Crown Heights</p>
+              <p class="mono show__time">8 PM</p>
+              <span class="mono show__rsvp" aria-hidden="true"
+                >Get the address →</span
+              >
+              <img
+                class="show__image"
+                src="assets/LE-20-800.jpg"
+                width="800"
+                height="1066"
+                alt=""
+                loading="lazy"
+              />
+              <span class="show__arrow" aria-hidden="true">→</span>
+            </li>
+            <li class="show">
+              <time class="display show__date" datetime="2027-01-03">Jan 03</time>
+              <h3 class="show__name">
+                <a class="show__link" href="#news"
+                  >Tape Hiss listening night<span class="visually-hidden"
+                    >, get the address</span
+                  ></a
+                >
+              </h3>
+              <p class="show__venue">Side B Records, Bushwick</p>
+              <p class="mono show__time">7 PM</p>
+              <span class="mono show__rsvp" aria-hidden="true"
+                >Get the address →</span
+              >
+              <img
+                class="show__image"
+                src="assets/LE-3-800.jpg"
+                width="800"
+                height="1120"
+                alt=""
+                loading="lazy"
+              />
+              <span class="show__arrow" aria-hidden="true">→</span>
+            </li>
+          </ul>
         </div>
-        <!-- Shows get built from data/listings.json -->
-        <div class="listings" data-list="listings"></div>
+
+        <template id="show-template">
+          <li class="show">
+            <time class="display show__date"></time>
+            <h3 class="show__name">
+              <a class="show__link" href="#news"
+                ><span data-show-name></span
+                ><span class="visually-hidden">, get the address</span></a
+              >
+            </h3>
+            <p class="show__venue"></p>
+            <p class="mono show__time"></p>
+            <span class="mono show__rsvp" aria-hidden="true"
+              >Get the address →</span
+            >
+            <img class="show__image" alt="" loading="lazy" />
+            <span class="show__arrow" aria-hidden="true">→</span>
+          </li>
+        </template>
       </section>
 
       <!-- 08 Newsletter -->
-      <section class="section theme-ink" id="news">
+      <section class="section theme-ink newsletter" id="news" aria-labelledby="news-title">
         <div class="grid">
-          <!-- TODO: "Get the address." + form (label, email input, Sign up button, status message) -->
+          <span class="mono newsletter__label">(08) Newsletter</span>
+          <h2 class="display newsletter__heading" id="news-title" data-split>
+            Get the address.
+          </h2>
+          <p class="newsletter__intro" id="news-hint">
+            Show locations, new stories and nothing else. Once a week, usually
+            Thursday.
+          </p>
+          <!-- Works without JS (the browser checks type="email" and
+               required). JS adds novalidate and shows its own messages in
+               the error and status lines below. -->
+          <form class="newsletter__form" action="#" method="post" data-newsletter-form>
+            <label class="mono newsletter__field-label" for="news-email"
+              >Email address</label
+            >
+            <div class="newsletter__field">
+              <input
+                class="newsletter__input"
+                id="news-email"
+                name="email"
+                type="email"
+                autocomplete="email"
+                placeholder="you@email.com"
+                required
+                aria-describedby="news-hint news-error"
+              />
+              <button class="btn btn--accent mono newsletter__button" type="submit">
+                Sign up
+              </button>
+            </div>
+            <p class="mono newsletter__error" id="news-error" data-newsletter-error></p>
+            <p class="mono newsletter__status" role="status" data-newsletter-status></p>
+          </form>
         </div>
       </section>
     </main>
 
     <!-- 09 Footer -->
     <footer class="footer theme-ink" id="about">
-      <!-- TODO: blurb, link lists, back to top, giant wordmark -->
-      <p class="mono">
-        © 2026 LOW END · An invented magazine made for a portfolio project ·
-        Artists, venues and records are fictional · Photos: Unsplash and Pexels
-      </p>
+      <div class="grid footer__grid">
+        <h2 class="visually-hidden">About LOW END</h2>
+        <p class="footer__blurb">
+          A magazine about Brooklyn’s underground. Published twice a year, in
+          print and here.
+        </p>
+        <nav class="footer__nav footer__nav--index" aria-labelledby="footer-index">
+          <p class="mono footer__nav-title" id="footer-index">(Index)</p>
+          <ul class="footer__links">
+            <li><a href="#stories">Stories</a></li>
+            <li><a href="#vault">The Vault</a></li>
+            <li><a href="#listings">Listings</a></li>
+            <li><a href="#about">About</a></li>
+          </ul>
+        </nav>
+        <nav class="footer__nav footer__nav--follow" aria-labelledby="footer-follow">
+          <p class="mono footer__nav-title" id="footer-follow">(Follow)</p>
+          <ul class="footer__links">
+            <li><a href="https://www.instagram.com/">Instagram</a></li>
+            <li><a href="#news">Newsletter</a></li>
+            <li><a href="mailto:hello@lowend.example">Contact</a></li>
+          </ul>
+        </nav>
+        <a class="mono footer__top" href="#top"
+          >Back to top <span aria-hidden="true">↑</span></a
+        >
+        <p class="display footer__wordmark" aria-hidden="true" data-split>
+          LOW END
+        </p>
+        <ul class="mono footer__small">
+          <li>© 2026 LOW END</li>
+          <li>An invented magazine made for a portfolio project</li>
+          <li>Artists, venues and records are fictional</li>
+          <li>Photos: Unsplash and Pexels</li>
+        </ul>
+      </div>
     </footer>
   </body>
 </html>

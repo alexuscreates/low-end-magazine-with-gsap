@@ -1,6 +1,6 @@
 # LOW END — Issue 04: Basements
 
-An invented magazine about Brooklyn's underground hip hop scene. Portfolio project 1: hand-coded HTML, CSS and JS with GSAP.
+An invented magazine about Brooklyn's underground hip hop scene. Portfolio project 1: HTML, CSS and vanilla JS with GSAP. No framework, no build step.
 
 ## Run it
 
@@ -15,18 +15,25 @@ Then open http://localhost:8000.
 ## Folders
 
 ```
-index.html          page skeleton, one <section> per Figma section
+index.html          homepage, one <section> per Figma section
+stoop-talk.html     story page (oral history)
+pipe-dreams.html    story page (profile)
 css/reset.css       browser reset (no design decisions)
 css/tokens.css      every colour, size, space, border, shadow, z-index and duration
-css/main.css        base styles, grid, themes, then one block per section
-js/main.js          skeleton: data loading + one init function per section
-data/*.json         stories, crate records and listings (loaded with fetch)
+css/main.css        shared: base, grid, themes, nav, menu, buttons, footer, JS layers
+css/home.css        homepage sections, each with its own tablet + phone queries
+css/story.css       story page layout
+js/main.js          skeleton: data loading + one init function per feature
+data/*.json         stories, Vault records and listings (loaded with fetch)
+docs/decisions.md   the why behind the build, for interviews
 assets/             photos LE-1.jpg … LE-11.jpg; image-credits.txt has the original names
 themes/             old token files from another project, not used here
 ```
 
 ## Rules for this build
 
+- Desktop-first. Tablet `max-width: 1024px`, phone `max-width: 600px` (grid drops to 4 columns).
+- JS hooks are `data-*` attributes; classes are only for styling.
 - Read tokens, never hard-code values. Need a new value? Add it to `tokens.css` first.
 - Fill in the `"image"` and `"alt"` fields in the JSON files with paths like `assets/LE-3.jpg`.
 - Every animation needs a reduced-motion version (`gsap.matchMedia`).
@@ -34,5 +41,5 @@ themes/             old token files from another project, not used here
 
 ## Design source
 
-- Figma: Portfolio › homepage › "Homepage V2 — Spread" and "Homepage V2 — Menu open"
+- Figma: Portfolio › homepage › "Homepage V2 — Spread", "Homepage V2 — Menu open", "Homepage — Mobile 375", the two story pages and the page-transition storyboard
 - Motion notes: the cards to the right of the homepage frame in Figma

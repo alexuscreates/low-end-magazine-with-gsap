@@ -5,8 +5,9 @@
     "dek": "Dre Malone recorded a whole album in the boiler room under a Bushwick laundromat. The dryers set the tempo.",
     "neighborhood": "Bushwick",
     "category": "Profile",
-    "image": null,
-    "alt": ""
+    "image": "assets/LE-10-800.jpg",
+    "alt": "",
+    "url": "pipe-dreams.html"
   },
   {
     "id": "02",
@@ -14,8 +15,9 @@
     "dek": "Nia Vell throws a monthly party with one speaker, no permit and a line around the block.",
     "neighborhood": "Bushwick",
     "category": "Nightlife",
-    "image": null,
-    "alt": ""
+    "image": "assets/LE-19-800.jpg",
+    "alt": "",
+    "url": null
   },
   {
     "id": "03",
@@ -23,8 +25,9 @@
     "dek": "The dancers who keep the cypher moving after the DJ stops.",
     "neighborhood": "Crown Heights",
     "category": "Photo essay",
-    "image": null,
-    "alt": ""
+    "image": "assets/LE-1-800.jpg",
+    "alt": "",
+    "url": null
   },
   {
     "id": "04",
@@ -32,8 +35,9 @@
     "dek": "Why the youngest producers in Crown Heights are buying cassettes again.",
     "neighborhood": "Crown Heights",
     "category": "Culture",
-    "image": null,
-    "alt": ""
+    "image": "assets/LE-3-800.jpg",
+    "alt": "",
+    "url": null
   },
   {
     "id": "05",
@@ -41,8 +45,9 @@
     "dek": "Six rappers, one stoop, one afternoon. An oral history of a Bed-Stuy summer.",
     "neighborhood": "Bed-Stuy",
     "category": "Oral history",
-    "image": null,
-    "alt": ""
+    "image": "assets/LE-4-800.jpg",
+    "alt": "",
+    "url": "stoop-talk.html"
   },
   {
     "id": "06",
@@ -50,8 +55,9 @@
     "dek": "Writing verses on the J train between Marcy and Broadway Junction, at 2 AM.",
     "neighborhood": "Bushwick",
     "category": "Essay",
-    "image": null,
-    "alt": ""
+    "image": "assets/LE-12-800.jpg",
+    "alt": "",
+    "url": null
   },
   {
     "id": "07",
@@ -59,7 +65,8 @@
     "dek": "Inside four home studios that cost less than a month’s rent.",
     "neighborhood": "Bed-Stuy",
     "category": "Gear",
-    "image": null,
-    "alt": ""
+    "image": "assets/LE-9.jpg",
+    "alt": "",
+    "url": null
   }
 ]
