@@ -1,0 +1,38 @@
+[
+  {
+    "date": "2026-12-19",
+    "label": "DEC 19",
+    "event": "LOW END Issue 04 release party",
+    "venue": "Basement on Myrtle, Bed-Stuy",
+    "time": "10 PM",
+    "image": null,
+    "alt": ""
+  },
+  {
+    "date": "2026-12-21",
+    "label": "DEC 21",
+    "event": "Nia Vell: Fur and Feedback",
+    "venue": "Unmarked door, Bushwick",
+    "time": "11 PM",
+    "image": null,
+    "alt": ""
+  },
+  {
+    "date": "2026-12-27",
+    "label": "DEC 27",
+    "event": "Open cypher",
+    "venue": "Laundromat lot, Crown Heights",
+    "time": "8 PM",
+    "image": null,
+    "alt": ""
+  },
+  {
+    "date": "2027-01-03",
+    "label": "JAN 03",
+    "event": "Tape Hiss listening night",
+    "venue": "Side B Records, Bushwick",
+    "time": "7 PM",
+    "image": null,
+    "alt": ""
+  }
+]

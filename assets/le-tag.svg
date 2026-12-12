@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 350" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" style="color:#FF4D12" role="img" aria-label="LOW END graffiti tag">
+  <defs>
+    <!-- Spray paint look, made with an SVG filter:
+         1. large, slow noise bends the lines (shaky hand)
+         2. fine noise roughs up the edges (sprayed edge)
+         3. a blurred, grainy copy sits behind it (the overspray mist) -->
+    <filter id="spray" x="-15%" y="-25%" width="130%" height="150%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.025" numOctaves="2" seed="7" result="wobble"/>
+      <feDisplacementMap in="SourceGraphic" in2="wobble" scale="16" xChannelSelector="R" yChannelSelector="G" result="shaky"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.75" numOctaves="2" seed="4" result="noise"/>
+      <feDisplacementMap in="shaky" in2="noise" scale="12" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+      <feGaussianBlur in="shaky" stdDeviation="14" result="soft"/>
+      <feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="1" seed="11" result="grain"/>
+      <feComposite in="soft" in2="grain" operator="arithmetic" k1="2.6" k2="0" k3="0" k4="0" result="speckle"/>
+      <feComponentTransfer in="speckle" result="mist"><feFuncA type="linear" slope="0.95"/></feComponentTransfer>
+      <feMerge><feMergeNode in="mist"/><feMergeNode in="rough"/></feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#spray)" transform="translate(84 6) skewX(-12)">
+    <!-- Main letters: one path each, in writing order, so they can draw in turn -->
+    <g stroke-width="22">
+      <!-- L: flicked top, tall stem, foot kicks out under the O -->
+      <path class="tag-stroke" d="M36 40 C52 4 88 2 82 36 C76 110 70 190 64 238 C120 258 172 250 198 226"/>
+      <!-- O: lopsided oval, tail tucks back inside -->
+      <path class="tag-stroke" d="M226 96 C174 86 150 204 198 228 C244 250 282 150 252 106 C240 88 212 90 206 110"/>
+      <!-- W: deep zigzag, last stroke shoots up past the cap height -->
+      <path class="tag-stroke" d="M278 70 C284 140 292 206 304 236 C314 198 322 164 330 144 C336 180 344 214 356 234 C372 184 386 110 408 14"/>
+      <g transform="translate(46 0)">
+        <!-- E: curly spine, short middle arm, swept bottom -->
+        <path transform="rotate(-7 490 160)" class="tag-stroke" d="M512 84 C474 76 448 90 450 118 C452 140 470 150 496 148 M474 150 C446 158 436 200 452 226 C468 246 502 240 524 220"/>
+        <!-- N: slanted legs, diagonal dips low, right leg overshoots -->
+        <path class="tag-stroke" d="M548 240 C550 182 554 132 560 92 C574 144 590 192 606 232 C614 160 622 90 646 26"/>
+        <!-- D: stem, then a big bowl that loops back past it -->
+        <path class="tag-stroke" d="M668 238 C670 182 674 120 680 66 C770 32 822 118 788 186 C766 232 708 252 638 236"/>
+      </g>
+    </g>
+
+    <!-- Second passes: the can went over these strokes again, slightly off -->
+    <g stroke-width="9" opacity="0.85">
+      <path class="tag-stroke" d="M92 28 C86 100 80 180 76 232"/>
+      <path class="tag-stroke" d="M180 116 C168 150 170 210 204 218"/>
+      <path class="tag-stroke" d="M396 40 C386 100 374 160 362 226"/>
+      <path class="tag-stroke" d="M736 60 C800 70 812 150 770 206"/>
+    </g>
+
+    <!-- halo over the O, drawn twice and not quite closed -->
+    <g stroke-width="11">
+      <path class="tag-stroke" d="M190 58 C194 42 246 40 252 54 C256 66 206 74 194 64"/>
+      <path class="tag-stroke" d="M200 48 C226 36 262 46 246 60" stroke-width="6"/>
+    </g>
+
+    <!-- stray flicks and dashes -->
+    <g stroke-width="10">
+      <path class="tag-stroke" d="M-30 146 L-2 162"/>
+      <path class="tag-stroke" d="M-22 194 L8 196"/>
+      <path class="tag-stroke" d="M-8 238 L14 230"/>
+      <path class="tag-stroke" d="M872 96 L904 78"/>
+      <path class="tag-stroke" d="M884 140 L918 134"/>
+      <path class="tag-stroke" d="M446 30 C460 18 478 22 470 36"/>
+    </g>
+
+    <!-- drips: thin lines that end in a blob -->
+    <g stroke-width="6">
+      <path class="tag-stroke" d="M74 242 L73 300"/>
+      <path class="tag-stroke" d="M304 238 L302 290"/>
+      <path class="tag-stroke" d="M352 236 L351 262"/>
+      <path class="tag-stroke" d="M598 232 L597 276"/>
+      <path class="tag-stroke" d="M652 234 L651 312"/>
+      <path class="tag-stroke" d="M760 234 L759 270"/>
+    </g>
+    <g fill="currentColor" stroke="none">
+      <circle cx="73" cy="304" r="7"/>
+      <circle cx="302" cy="294" r="6"/>
+      <circle cx="351" cy="266" r="5"/>
+      <circle cx="597" cy="280" r="5"/>
+      <circle cx="651" cy="317" r="7"/>
+      <circle cx="759" cy="274" r="5"/>
+      <!-- splatter -->
+      <circle cx="140" cy="40" r="4"/>
+      <circle cx="160" cy="24" r="2.5"/>
+      <circle cx="430" cy="250" r="3.5"/>
+      <circle cx="455" cy="268" r="2"/>
+      <circle cx="540" cy="40" r="3"/>
+      <circle cx="850" cy="220" r="4"/>
+      <circle cx="868" cy="246" r="2.5"/>
+      <circle cx="12" cy="90" r="3"/>
+      <circle cx="250" cy="282" r="2.5"/>
+    </g>
+  </g>
+</svg>

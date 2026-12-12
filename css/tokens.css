@@ -1,0 +1,241 @@
+/* ==========================================================================
+   LOW END — design tokens
+   Every value the site uses lives here. Components never hard-code a
+   colour, size or duration: they read a token.
+
+   Matches the Figma file (Portfolio › homepage › "Homepage V2 — Spread")
+   and its "LOW END" variable collection.
+
+   Fluid sizes use clamp(MIN, PREFERRED, MAX) and scale between a
+   375px phone and a 1440px desktop. The MAX is always the Figma size.
+
+   Breakpoints (custom properties can't be used inside @media, so these
+   are reference values; copy them into your media queries):
+     --bp-sm   600px   large phones
+     --bp-md   900px   tablets: 12-col grid collapses to 4 cols below this
+     --bp-lg  1200px   small laptops
+     --bp-xl  1440px   design width
+   ========================================================================== */
+
+:root {
+  /* ------------------------------------------------------------------------
+     1. COLOUR
+     Three colours, nothing else. Tints of ink/paper are for lines and
+     dimmed states, never new hues.
+     ------------------------------------------------------------------------ */
+  --color-ink: #0b0b0b;            /* Figma color/ink */
+  --color-paper: #f7f6f2;          /* Figma color/paper (near-white) */
+  --color-accent: #ff4d12;         /* Figma color/accent orange */
+
+  /* Lines and dimmed text, as tints of the base colours */
+  --color-ink-line: rgb(11 11 11 / 1);        /* rules on paper */
+  --color-ink-muted: rgb(11 11 11 / 0.6);     /* secondary text on paper */
+  --color-paper-line: rgb(247 246 242 / 0.2); /* rules on ink */
+  --color-paper-muted: rgb(247 246 242 / 0.6);/* placeholders on ink */
+  --color-scrim: rgb(11 11 11 / 0.38);        /* over the hero photo */
+  --color-scrim-heavy: rgb(11 11 11 / 0.75);  /* hero scrim at end of scroll */
+
+  /* Roles: use THESE in components, so a section can flip its theme by
+     reassigning roles (see .theme-ink / .theme-accent in main.css). */
+  --bg: var(--color-paper);
+  --fg: var(--color-ink);
+  --line: var(--color-ink-line);
+  --muted: var(--color-ink-muted);
+  --focus: var(--color-accent);
+
+  /* ------------------------------------------------------------------------
+     2. TYPE FAMILIES
+     ------------------------------------------------------------------------ */
+  --font-display: "Bebas Neue", "Arial Narrow", Impact, sans-serif; /* headlines, always uppercase */
+  --font-sans: "Host Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif; /* body, intros */
+  --font-mono: "Space Mono", ui-monospace, "SFMono-Regular", Menlo, monospace; /* labels, captions, numbers */
+
+  /* ------------------------------------------------------------------------
+     3. FONT WEIGHTS
+     Bebas Neue only has 400. Host Grotesk has 300–800.
+     ------------------------------------------------------------------------ */
+  --weight-light: 300;
+  --weight-regular: 400;
+  --weight-medium: 500;   /* feature deks, underlined leads */
+  --weight-bold: 700;     /* hero intro, event names, speaker names */
+
+  /* ------------------------------------------------------------------------
+     4. FONT SIZES — fixed (small text stays readable, doesn't shrink)
+     ------------------------------------------------------------------------ */
+  --fs-mono-xs: 0.625rem;   /* 10px  photo captions */
+  --fs-mono: 0.6875rem;     /* 11px  section labels, nav, buttons */
+  --fs-mono-lg: 0.75rem;    /* 12px  menu numbers, button text */
+
+  /* ------------------------------------------------------------------------
+     5. FONT SIZES — fluid (375px → 1440px)
+     ------------------------------------------------------------------------ */
+  /* Text (Host Grotesk) */
+  --fs-small: clamp(0.8125rem, 0.7905rem + 0.0939vw, 0.875rem);  /* 13 → 14  magazine columns */
+  --fs-body: clamp(0.9375rem, 0.9155rem + 0.0939vw, 1rem);       /* 15 → 16  default */
+  --fs-lead: clamp(1.0625rem, 1.04rem + 0.0939vw, 1.125rem);     /* 17 → 18  large body text */
+  --fs-h4: clamp(1.25rem, 1.162rem + 0.3756vw, 1.5rem);          /* 20 → 24  "Get the address." (menu) */
+  --fs-dek: clamp(1.375rem, 1.287rem + 0.3756vw, 1.625rem);      /* 22 → 26  cover paragraph, feature deks, spread lead */
+  --fs-h3: clamp(1.75rem, 1.398rem + 1.502vw, 2.75rem);          /* 28 → 44  "Boom-Bap Under the Dryers" */
+  --fs-intro: clamp(1.75rem, 1.222rem + 2.254vw, 3.25rem);       /* 28 → 52  hero intro paragraph */
+
+  /* Display (Bebas Neue) */
+  --fs-logo: clamp(2rem, 1.736rem + 1.127vw, 2.75rem);           /* 32 → 44   wordmark in nav */
+  --fs-quote: clamp(2.5rem, 1.972rem + 2.254vw, 4rem);           /* 40 → 64   cover pull quote */
+  --fs-statement: clamp(4rem, 1.007rem + 12.77vw, 12.5rem);     /* 64 → 200  "Rooms, not stages." (Host Grotesk Bold) */
+  --fs-display-sm: clamp(3rem, 2.384rem + 2.629vw, 4.75rem);     /* 48 → 76   story index titles, show dates */
+  --fs-marquee: clamp(3.5rem, 2.444rem + 4.507vw, 6.5rem);       /* 56 → 104  marquee */
+  --fs-display-md: clamp(4rem, 2.415rem + 6.761vw, 8.5rem);      /* 64 → 136  cover headline, menu links */
+  --fs-pullquote: clamp(3.5rem, 1.651rem + 7.887vw, 8.75rem);    /* 56 → 140  pinned Stoop Talk quote */
+  --fs-display-lg: clamp(5rem, 3.063rem + 8.263vw, 10.5rem);     /* 80 → 168  "IN THIS ISSUE" */
+  --fs-display-feature: clamp(6rem, 2.919rem + 13.146vw, 14.75rem); /* 96 → 236 "STOOP TALK" feature title */
+  --fs-display-xl: clamp(6rem, 2.611rem + 14.46vw, 15.625rem);   /* 96 → 250  "THE CRATE", "LISTINGS" */
+  --fs-display-2xl: clamp(6.5rem, 2.627rem + 16.53vw, 17.5rem);  /* 104 → 280 "GET THE ADDRESS." */
+  --fs-wordmark: clamp(6.875rem, -1.84rem + 37.18vw, 31.625rem); /* 110 → 506 footer "LOW END" */
+
+  /* ------------------------------------------------------------------------
+     6. LINE HEIGHT & LETTER SPACING
+     ------------------------------------------------------------------------ */
+  --lh-display: 0.86;   /* Bebas headlines */
+  --lh-tight: 0.92;     /* menu links, quotes */
+  --lh-intro: 1.02;     /* hero intro */
+  --lh-snug: 1.2;       /* deks, h3 */
+  --lh-caption: 1.4;    /* mono labels */
+  --lh-body: 1.5;       /* paragraphs */
+
+  --ls-tightest: -0.05em; /* Host Grotesk headlines (h3, event names) */
+  --ls-tight: -0.03em;    /* hero intro, deks */
+  --ls-slight: -0.01em;  /* cover paragraph */
+  --ls-normal: 0;
+  --ls-mono: 0.04em;      /* Space Mono labels (always uppercase) */
+
+  /* Measures: max line length for running text */
+  --measure-col: 22ch;    /* a 2-column magazine column */
+  --measure-body: 62ch;   /* normal paragraph */
+
+  /* ------------------------------------------------------------------------
+     7. SPACING — 4px base scale
+     ------------------------------------------------------------------------ */
+  --space-0: 0;
+  --space-1: 0.25rem;  /*   4px */
+  --space-2: 0.5rem;   /*   8px */
+  --space-3: 0.75rem;  /*  12px */
+  --space-4: 1rem;     /*  16px */
+  --space-5: 1.25rem;  /*  20px */
+  --space-6: 1.5rem;   /*  24px  grid gutter */
+  --space-7: 2rem;     /*  32px */
+  --space-8: 2.5rem;   /*  40px */
+  --space-9: 3rem;     /*  48px  page margin (desktop) */
+  --space-10: 4rem;    /*  64px */
+  --space-11: 5rem;    /*  80px */
+  --space-12: 7.5rem;  /* 120px  section bottom padding */
+
+  /* Fluid layout spacing */
+  --space-gutter: clamp(1.25rem, 0.6338rem + 2.629vw, 3rem);   /* page margin: 20 → 48 */
+  --space-section: clamp(4.5rem, 3.444rem + 4.507vw, 7.5rem);  /* between sections: 72 → 120 */
+
+  /* ------------------------------------------------------------------------
+     8. GRID & CONTAINERS
+     12 columns, 24px gutters, 48px margins (Figma layout grid).
+     ------------------------------------------------------------------------ */
+  --grid-columns: 12;
+  --grid-gap: var(--space-6);
+  --grid-margin: var(--space-gutter);
+  --container-max: 90rem;  /* 1440px */
+  --nav-height: 5.5rem;    /* 88px: offset for anchor jumps */
+
+  /* ------------------------------------------------------------------------
+     9. BORDERS & RADII
+     ------------------------------------------------------------------------ */
+  --border-hair: 1px;      /* rules, row dividers */
+  --border-thin: 1.5px;    /* outlined pill buttons, text stroke */
+  --border-thick: 2px;     /* underlines, focus ring */
+  --border-tag: 12px;      /* graffiti tag stroke (SVG units) */
+
+  --rule: var(--border-hair) solid var(--line);
+  --rule-strong: var(--border-thin) solid currentColor;
+
+  --radius-none: 0;        /* photos and cards stay square: magazine, not app */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.75rem;
+  --radius-pill: 999px;    /* buttons, fields, now-playing bar, cursor */
+  --radius-round: 50%;     /* vinyl, play button */
+
+  /* ------------------------------------------------------------------------
+     10. SHADOWS — used sparingly; the design is mostly flat
+     ------------------------------------------------------------------------ */
+  --shadow-none: none;
+  --shadow-sm: 0 2px 6px rgb(11 11 11 / 0.12);
+  --shadow-md: 0 10px 30px rgb(11 11 11 / 0.18);   /* record sleeves */
+  --shadow-lg: 0 24px 60px rgb(11 11 11 / 0.28);   /* hover image that follows the cursor */
+  --shadow-hard: 6px 6px 0 var(--color-ink);       /* optional sticker look */
+
+  /* ------------------------------------------------------------------------
+     11. OPACITY — dimmed states for hover lists
+     ------------------------------------------------------------------------ */
+  --opacity-dim: 0.32;   /* story index: rows you're NOT hovering */
+  --opacity-menu-dim: 0.4;
+  --opacity-quote-start: 0.15; /* cover quote words before they light up */
+
+  /* ------------------------------------------------------------------------
+     12. ASPECT RATIOS
+     ------------------------------------------------------------------------ */
+  --ratio-square: 1;
+  --ratio-landscape: 4 / 3;
+  --ratio-portrait: 3 / 4;
+  --ratio-tall: 2 / 3;
+  --ratio-wide: 7 / 5;
+  --ratio-feature: 25 / 16;  /* 656 × 420 cover story photo */
+  --ratio-photo: 3 / 2;      /* 774 × 516 spread lead photo */
+  --ratio-print: 4 / 5;      /* 204 × 255 small spread photos */
+  --ratio-hover: 25 / 32;  /* 250 × 320 hover preview */
+
+  /* ------------------------------------------------------------------------
+     13. Z-INDEX — one stacking order for the whole site
+     ------------------------------------------------------------------------ */
+  --z-base: 0;
+  --z-raised: 1;
+  --z-player: 110;     /* now-playing bar */
+  --z-nav: 120;
+  --z-menu: 200;
+  --z-follow: 210;     /* hover image (sits above the menu) */
+  --z-preloader: 300;
+  --z-cursor: 400;
+
+  /* ------------------------------------------------------------------------
+     14. MOTION
+     CSS transitions read these. GSAP has its own ease names, so the
+     matching GSAP ease is noted next to each one.
+     ------------------------------------------------------------------------ */
+  --dur-instant: 0.1s;
+  --dur-fast: 0.25s;   /* hover colour/opacity */
+  --dur-base: 0.45s;   /* hover movement */
+  --dur-slow: 0.8s;    /* menu wipe, reveals */
+  --dur-slower: 1.2s;  /* big headline reveals */
+  --dur-hero: 1.8s;    /* hero image settle */
+
+  --ease-out: cubic-bezier(0.2, 0.9, 0.1, 1);      /* GSAP "expo.out": reveals, hovers */
+  --ease-in-out: cubic-bezier(0.7, 0, 0.2, 1);     /* GSAP "power4.inOut": wipes, clip-paths */
+  --ease-in: cubic-bezier(0.5, 0, 0.75, 0);        /* GSAP "power3.in": things leaving */
+  --ease-back: cubic-bezier(0.34, 1.56, 0.64, 1);  /* GSAP "back.out(1.6)": playful pops */
+  --ease-linear: linear;                           /* GSAP "none": anything scrubbed to scroll */
+
+  --stagger-chars: 0.02s;  /* SplitText chars */
+  --stagger-lines: 0.08s;  /* SplitText lines */
+  --stagger-items: 0.07s;  /* list rows, cards */
+}
+
+/* Reduced motion: every duration collapses, so CSS transitions become
+   instant. (GSAP is handled separately with gsap.matchMedia in main.js.) */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-instant: 0s;
+    --dur-fast: 0s;
+    --dur-base: 0s;
+    --dur-slow: 0s;
+    --dur-slower: 0s;
+    --dur-hero: 0s;
+    --stagger-chars: 0s;
+    --stagger-lines: 0s;
+    --stagger-items: 0s;
+  }
+}

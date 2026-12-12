@@ -1,0 +1,21 @@
+LE-1.jpg <- (already named LE-1.jpg before renaming)
+LE-2.jpg <- brian-lundquist-kIdngZOEnnQ-unsplash.jpg
+LE-3.jpg <- bruno-guerrero-wemnmGh-7ps-unsplash.jpg
+LE-4.jpg <- dom-hill-0wMLZNbE8Ac-unsplash.jpg
+LE-5.jpg <- graffiti.jpg
+LE-6.jpg <- jadon-johnson-srvawnTrBgc-unsplash.jpg
+LE-7.jpg <- mark-adriane-bO3S03I2Aw8-unsplash.jpg
+LE-8.jpg <- matthew-moloney-fy9jQchZXSw-unsplash.jpg
+LE-9.jpg <- mike-von-3AX9brXEk6A-unsplash.jpg
+LE-10.jpg <- pexels-baqo-2161690491-37747673.jpg
+LE-11.jpg <- praise-judah-BuPazhrr8VU-unsplash.jpg
+LE-12.jpg <- brian-lundquist-rLj5nNghzyo-unsplash.jpg
+LE-13.jpg <- christian-agbede--Y5m5yvw4Yg-unsplash.jpg
+LE-14.jpg <- pexels-aj-collins-artistry-1772576281-34692697.jpg
+LE-15.jpg <- pexels-anchau-1663967297-33789945.jpg
+LE-16.jpg <- pexels-jhostin-peraza-759293875-27268762.jpg
+LE-17.jpg <- pexels-moa-gallery-130173591-10125969.jpg
+LE-18.jpg <- pexels-riccardo-vespa-594469796-17413080.jpg
+LE-19.jpg <- robert-andall-h2dY1o-3rp0-unsplash.jpg
+LE-20.jpg <- robert-nicolae-popa-DVr3L7Lh_Mc-unsplash.jpg
+LE-21.jpg <- sebastian-pociecha-kLKSxBUF8Sk-unsplash.jpg

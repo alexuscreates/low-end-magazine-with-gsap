@@ -1,0 +1,65 @@
+[
+  {
+    "id": "01",
+    "title": "Pipe Dreams",
+    "dek": "Dre Malone recorded a whole album in the boiler room under a Bushwick laundromat. The dryers set the tempo.",
+    "neighborhood": "Bushwick",
+    "category": "Profile",
+    "image": null,
+    "alt": ""
+  },
+  {
+    "id": "02",
+    "title": "Fur and Feedback",
+    "dek": "Nia Vell throws a monthly party with one speaker, no permit and a line around the block.",
+    "neighborhood": "Bushwick",
+    "category": "Nightlife",
+    "image": null,
+    "alt": ""
+  },
+  {
+    "id": "03",
+    "title": "Hands Up",
+    "dek": "The dancers who keep the cypher moving after the DJ stops.",
+    "neighborhood": "Crown Heights",
+    "category": "Photo essay",
+    "image": null,
+    "alt": ""
+  },
+  {
+    "id": "04",
+    "title": "Tape Hiss",
+    "dek": "Why the youngest producers in Crown Heights are buying cassettes again.",
+    "neighborhood": "Crown Heights",
+    "category": "Culture",
+    "image": null,
+    "alt": ""
+  },
+  {
+    "id": "05",
+    "title": "Stoop Talk",
+    "dek": "Six rappers, one stoop, one afternoon. An oral history of a Bed-Stuy summer.",
+    "neighborhood": "Bed-Stuy",
+    "category": "Oral history",
+    "image": null,
+    "alt": ""
+  },
+  {
+    "id": "06",
+    "title": "Last Train J",
+    "dek": "Writing verses on the J train between Marcy and Broadway Junction, at 2 AM.",
+    "neighborhood": "Bushwick",
+    "category": "Essay",
+    "image": null,
+    "alt": ""
+  },
+  {
+    "id": "07",
+    "title": "The Setup",
+    "dek": "Inside four home studios that cost less than a month’s rent.",
+    "neighborhood": "Bed-Stuy",
+    "category": "Gear",
+    "image": null,
+    "alt": ""
+  }
+]

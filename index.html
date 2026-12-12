@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>LOW END — Issue 04: Basements</title>
+    <meta
+      name="description"
+      content="LOW END is an invented magazine about Brooklyn’s underground hip hop scene. A portfolio project."
+    />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Host+Grotesk:wght@300;400;500;700&family=Space+Mono&display=swap"
+    />
+
+    <!-- Styles: reset → tokens → main -->
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/tokens.css" />
+    <link rel="stylesheet" href="css/main.css" />
+
+    <!-- Motion libraries (pinned versions). `defer` keeps them in order and
+       runs them after the HTML is parsed. -->
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/SplitText.min.js"
+    ></script>
+    <script
+      defer
+      src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"
+    ></script>
+    <script defer src="js/main.js"></script>
+  </head>
+  <body>
+    <div class="cursor"></div>
+    <!-- Preloader -->
+    <div class="preloader" aria-hidden="true">
+      <div class="preloader-container">
+        <span class="mono">Going downstairs…</span>
+        <span class="display preloader__count">000</span>
+      </div>
+    </div>
+
+    <!-- Nav -->
+    <header class="nav">
+      <a href="#top" class="display nav__logo">LOW END</a>
+      <nav class="nav__links mono" aria-label="Sections">
+        <a href="#stories">Stories</a>
+        <a href="#crate">The Crate</a>
+        <a href="#listings">Listings</a>
+        <a href="#about">About</a>
+      </nav>
+      <button
+        class="mono nav__menu-btn"
+        aria-expanded="false"
+        aria-controls="menu"
+      >
+        Menu
+      </button>
+    </header>
+
+    <!-- Menu (open state) -->
+    <div
+      class="menu theme-ink"
+      id="menu"
+      role="dialog"
+      aria-modal="true"
+      aria-label="Menu"
+      hidden
+    >
+      <!-- TODO: top bar (logo, "Index", Close button) -->
+      <!-- TODO: numbered link list (01 Stories … 05 About), each with a count -->
+      <!-- TODO: current issue card + "Get the address." sign-up -->
+    </div>
+
+    <main>
+      <!-- 01 Hero -->
+      <section class="hero theme-ink" id="top">
+        <div class="hero__media">
+          <img
+            width="2400"
+            height="1591"
+            fetchpriority="high"
+            src="assets/LE-1.jpg"
+            alt="A rapper beatboxing into a mic in a packed, dark room"
+          />
+        </div>
+
+        <div class="hero__overlay" aria-hidden="true"></div>
+        <div class="hero__content">
+          <span class="mono hero__subtext"
+            >(01) Issue 04 / Basements / Winter 2026</span
+          >
+          <div class="hero__bottom">
+            <p class="hero__intro">
+              LOW END is a magazine about Brooklyn’s underground hip hop scene.
+              Issue 04 goes down the stairs, into the basements where the music
+              actually happens.
+            </p>
+            <div class="hero__meta mono">
+              <button class="hero__sound-button" aria-pressed="false">
+                <span class="hero__dot"></span>
+                Sound off
+              </button>
+
+              <p>Reel: Open Cypher, Crown Heights</p>
+
+              <p>scroll <span aria-hidden="true">↓</span></p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 Cover story -->
+      <section class="section" id="cover">
+        <article class="cover__story">
+          <div class="grid">
+            <div class="cover__left">
+              <a href="#" class="cover__image-link">
+                <img
+                  width="1320"
+                  height="1978"
+                  src="./assets/LE-10.jpg"
+                  alt="Dre Malone crouched in a camo tee and wide jeans."
+                  class="cover__left-image"
+                  loading="lazy"
+                />
+              </a>
+              <div class="cover__headline">
+                <h2 class="display cover__heading">
+                  Pipe Dreams: <br />Dre Malone
+                </h2>
+              </div>
+            </div>
+            <div class="cover__right">
+              <span class="mono cover__subtext"
+                >(01) Cover story: Pipe Dreams</span
+              >
+              <div class="cover__media-right">
+                <blockquote class="cover__quote">
+                  “Nobody has ever asked me to turn it down.”
+                </blockquote>
+                <img
+                  width="640"
+                  height="960"
+                  src="./assets/LE-9.jpg"
+                  alt="a black and white photo of two men making music in a recording studio"
+                  class="cover__media-image"
+                  loading="lazy"
+                />
+
+                <p class="cover__lead">
+                  Dre Malone’s studio is a boiler room with a couch in it. The
+                  dryers upstairs set the tempo, he says. He recorded all eleven
+                  tracks of his first album down here, between loads.
+                </p>
+                <a href="#" class="btn mono cover__button"
+                  >read the story <span aria-hidden="true">→</span></a
+                >
+                <span class="cover__page-number mono">06</span>
+              </div>
+            </div>
+          </div>
+        </article>
+      </section>
+
+      <!-- 03 Issue spread -->
+      <section class="section" id="spread">
+        <div class="spread__grid grid">
+          <span class="mono spread__label-left">(02) In this issue</span>
+          <span class="mono spread__label-right">Issue 04 / 07 stories</span>
+          <h2 class="spread__statement">
+            <span class="spread__statement-line spread__statement-top"
+              >Rooms,</span
+            >
+            <span class="spread__statement-line spread__statement-bottom"
+              >not stages<span class="spread__period">.</span></span
+            >
+          </h2>
+
+          <p class="spread__lead">
+            In this issue, we go down the stairs: seven stories from the rooms
+            where Brooklyn’s underground actually happens.
+          </p>
+
+          <a href="#" class="spread__lead-story">
+            <figure class="spread__figure">
+              <div class="spread__media">
+                <img
+                  width="1400"
+                  height="933"
+                  loading="lazy"
+                  src="./assets/LE-17.jpg"
+                  alt="A rapper in a white ski mask holding a microphone"
+                />
+              </div>
+              <figcaption class="spread__lead-caption mono">
+                The Setup — Bed-Stuy, 2026
+              </figcaption>
+            </figure>
+            <h3 class="spread__lead-heading">Boom-Bap Under the Dryers</h3>
+          </a>
+
+          <div class="spread__aside">
+            <div class="spread__column-1">
+              <p class="spread__article">
+                Basements, boiler rooms, a laundromat lot and one unmarked door
+                in Bushwick. Each story starts with the room, then the people
+                who fill it.
+              </p>
+              <a href="#" class="spread__print">
+                <figure>
+                  <img
+                    class="spread__img"
+                    width="1400"
+                    height="2100"
+                    loading="lazy"
+                    src="./assets/LE-6.jpg"
+                    alt="A man in a yellow sweater sitting outside on a concrete wall"
+                  />
+                  <figcaption class="figure__caption mono">
+                    Stoop Talk, Bed-Stuy
+                  </figcaption>
+                </figure>
+              </a>
+            </div>
+            <div class="spread__column-2">
+              <p class="spread__article">
+                Nia Vell runs a monthly party with one speaker, no permit and a
+                line around the block. In Crown Heights, the youngest producers
+                are buying cassettes again. And on a bench off Fulton, two
+                friends are writing the next record on their phones.
+              </p>
+              <a href="#" class="spread__print">
+                <figure>
+                  <img
+                    class="spread__img"
+                    width="1400"
+                    height="2100"
+                    loading="lazy"
+                    src="./assets/LE-11.jpg"
+                    alt="Two men in track suits sitting outside on a bench"
+                  />
+                  <figcaption class="figure__caption mono">
+                    Fulton Loop, 2026
+                  </figcaption>
+                </figure>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 Story index -->
+      <section class="section" id="stories">
+        <div class="grid">
+          <span class="mono stories__label">(03) The index — 07 stories</span>
+          <h2 class="display stories__heading">The index</h2>
+          <p class="stories__intro">
+            Hover a story to preview it. Click to read. Seven rooms, seven
+            stories, one staircase.
+          </p>
+          <ul class="stories__list" data-list="stories">
+            <li class="story-row">
+              <a class="story-row__link" href="#">
+                <span class="mono story-row__number">01</span>
+                <h3 class="display story-row__title">Pipe Dreams</h3>
+                <p class="story-row__dek">
+                  Dre Malone recorded a whole album in the boiler room under a
+                  Bushwick laundromat. The dryers set the tempo.
+                </p>
+                <span class="mono story-row__meta">Bushwick / Profile</span>
+                <span class="story-row__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <!-- STATIC ROWS 02–07: for styling only. Delete them (and row 01)
+                 once renderStories() builds the list from stories.json. -->
+            <li class="story-row">
+              <a class="story-row__link" href="#">
+                <span class="mono story-row__number">02</span>
+                <h3 class="display story-row__title">Fur and Feedback</h3>
+                <p class="story-row__dek">
+                  Nia Vell throws a monthly party with one speaker, no permit
+                  and a line around the block.
+                </p>
+                <span class="mono story-row__meta">Bushwick / Nightlife</span>
+                <span class="story-row__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li class="story-row">
+              <a class="story-row__link" href="#">
+                <span class="mono story-row__number">03</span>
+                <h3 class="display story-row__title">Hands Up</h3>
+                <p class="story-row__dek">
+                  The dancers who keep the cypher moving after the DJ stops.
+                </p>
+                <span class="mono story-row__meta"
+                  >Crown Heights / Photo essay</span
+                >
+                <span class="story-row__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li class="story-row">
+              <a class="story-row__link" href="#">
+                <span class="mono story-row__number">04</span>
+                <h3 class="display story-row__title">Tape Hiss</h3>
+                <p class="story-row__dek">
+                  Why the youngest producers in Crown Heights are buying
+                  cassettes again.
+                </p>
+                <span class="mono story-row__meta"
+                  >Crown Heights / Culture</span
+                >
+                <span class="story-row__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li class="story-row">
+              <a class="story-row__link" href="#">
+                <span class="mono story-row__number">05</span>
+                <h3 class="display story-row__title">Stoop Talk</h3>
+                <p class="story-row__dek">
+                  Six rappers, one stoop, one afternoon. An oral history of a
+                  Bed-Stuy summer.
+                </p>
+                <span class="mono story-row__meta"
+                  >Bed-Stuy / Oral history</span
+                >
+                <span class="story-row__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li class="story-row">
+              <a class="story-row__link" href="#">
+                <span class="mono story-row__number">06</span>
+                <h3 class="display story-row__title">Last Train J</h3>
+                <p class="story-row__dek">
+                  Writing verses on the J train between Marcy and Broadway
+                  Junction, at 2 AM.
+                </p>
+                <span class="mono story-row__meta">Bushwick / Essay</span>
+                <span class="story-row__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+            <li class="story-row">
+              <a class="story-row__link" href="#">
+                <span class="mono story-row__number">07</span>
+                <h3 class="display story-row__title">The Setup</h3>
+                <p class="story-row__dek">
+                  Inside four home studios that cost less than a month’s rent.
+                </p>
+                <span class="mono story-row__meta">Bed-Stuy / Gear</span>
+                <span class="story-row__arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          </ul>
+        </div>
+        <!-- The stamp renderStories() copies once per story. Keep its classes
+             in sync with the rows above if you rename anything while styling. -->
+        <template id="story-row-template">
+          <li class="story-row">
+            <a class="story-row__link" href="#">
+              <span class="mono story-row__number"></span>
+              <h3 class="display story-row__title"></h3>
+              <p class="story-row__dek"></p>
+              <span class="mono story-row__meta"></span>
+              <span class="story-row__arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        </template>
+      </section>
+
+      <!-- 05 Feature: Stoop Talk -->
+      <section class="section" id="stoop">
+        <div class="grid">
+          <span class="mono stoop__label-left"
+            >(04) Oral history — Bed-Stuy</span
+          >
+          <span class="mono stoop__label-right">Story 05 / 07</span>
+          <h2 class="stoop__heading display">Stoop Talk</h2>
+          <div class="stoop__meta">
+            <p class="stoop__lead">
+              Six rappers, one stoop, one afternoon. An oral history of a
+              Bed-Stuy summer.
+            </p>
+            <div class="stoop__credit">
+              <p class="stoop__credit-words mono">Words: Liz Anderson</p>
+              <p class="stoop__credit-photos mono">
+                Photographer: Antonio Romero
+              </p>
+            </div>
+          </div>
+          <div class="stoop__media">
+            <img
+              height="933"
+              width="1400"
+              loading="lazy"
+              src="./assets/LE-4.jpg"
+              alt="Five rappers in sunglasses posing in front of a car at night."
+              class="stoop__image"
+            />
+          </div>
+          <span class="stoop__caption mono"
+            >Stoop Talk, Bed-Stuy, summer 2026.</span
+          >
+
+          <div class="stoop__column-1">
+            <div class="stoop__history">
+              <strong>KOFI AMES:</strong>
+              <p>
+                It started because the super locked the basement. We had the
+                speaker, we had the mic, we didn’t have a room. So we carried
+                everything up the stairs and set it on the stoop.
+              </p>
+            </div>
+            <div class="stoop__history">
+              <strong>MARCY RHODES:</strong>
+              <p>
+                Nobody planned it. Kofi plugged into the hallway outlet with an
+                extension cord that went through the mail slot. By four o’clock
+                there were thirty people on the sidewalk.
+              </p>
+            </div>
+          </div>
+          <div class="stoop__column-2">
+            <div class="stoop__history">
+              <strong>DRE MALONE:</strong>
+              <p>
+                I came for twenty minutes. I left at midnight. Everybody got one
+                verse, then you passed the mic down a step. If you were on the
+                top step, you were next.
+              </p>
+            </div>
+            <div class="stoop__history">
+              <strong>NIA VELL:</strong>
+              <p>
+                The rule was simple. No beats from the internet. If you rapped,
+                you rapped over something somebody on that block made.
+              </p>
+            </div>
+          </div>
+          <a href="#" class="btn mono stoop__button"
+            >read the story <span aria-hidden="true">→</span></a
+          >
+        </div>
+      </section>
+
+      <!-- Marquee -->
+      <div
+        class="marquee theme-ink"
+        aria-label="Next show: December 19, Basement on Myrtle, Bed-Stuy"
+      >
+        <!-- TODO: two copies of the line, side by side -->
+      </div>
+
+      <!-- 06 The Crate -->
+      <section class="section" id="crate">
+        <div class="grid">
+          <!-- TODO: "The Crate" heading, dek, "Listen to the mix" button -->
+        </div>
+        <!-- Records get built from data/crate.json -->
+        <div class="crate" data-list="crate"></div>
+      </section>
+
+      <!-- 07 Listings -->
+      <section class="section" id="listings">
+        <div class="grid">
+          <!-- TODO: "Listings" heading and intro -->
+        </div>
+        <!-- Shows get built from data/listings.json -->
+        <div class="listings" data-list="listings"></div>
+      </section>
+
+      <!-- 08 Newsletter -->
+      <section class="section theme-ink" id="news">
+        <div class="grid">
+          <!-- TODO: "Get the address." + form (label, email input, Sign up button, status message) -->
+        </div>
+      </section>
+    </main>
+
+    <!-- 09 Footer -->
+    <footer class="footer theme-ink" id="about">
+      <!-- TODO: blurb, link lists, back to top, giant wordmark -->
+      <p class="mono">
+        © 2026 LOW END · An invented magazine made for a portfolio project ·
+        Artists, venues and records are fictional · Photos: Unsplash and Pexels
+      </p>
+    </footer>
+  </body>
+</html>
