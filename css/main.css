@@ -204,8 +204,8 @@ body {
   overflow: hidden;
   z-index: var(--z-base);
 }
-
-.hero__media img {
+.hero__media img,
+.hero__media video {
   height: 100%;
   width: 100%;
   object-fit: cover;
@@ -610,7 +610,8 @@ body {
   line-height: var(--lh-body);
   display: flex;
   flex-direction: column;
-  gap: var(--space-7);
+  gap: var(--space-5);
+  align-self: start;
 }
 .stoop__column-1 {
   grid-row: 3;
@@ -630,6 +631,32 @@ body {
   justify-self: start;
   margin-top: var(--space-11);
 }
+/* ////////////////////////////////////// */
+/* Quote */
+/* ////////////////////////////////////// */
+
+#quote {
+  padding-block: 0;
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+}
+.quote__figure {
+  width: 100%;
+  row-gap: var(--space-7);
+}
+.quote__quote {
+  grid-column: 2 / 12;
+  font-size: var(--fs-pullquote);
+  line-height: var(--lh-tight);
+  text-align: center;
+  margin-left: 0;
+}
+.quote__author {
+  grid-column: 1 / -1;
+  justify-self: center;
+}
+
 /* ////////////////////////////////////// */
 /* Marquee */
 /* ////////////////////////////////////// */

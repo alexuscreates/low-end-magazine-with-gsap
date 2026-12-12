@@ -88,13 +88,19 @@
       <!-- 01 Hero -->
       <section class="hero theme-ink" id="top">
         <div class="hero__media">
-          <img
-            width="2400"
-            height="1591"
-            fetchpriority="high"
-            src="assets/LE-1.jpg"
-            alt="A rapper beatboxing into a mic in a packed, dark room"
-          />
+          <video
+            class="hero__video"
+            src="assets/hero-video.mp4"
+            poster="assets/hero-poster.jpg"
+            width="1920"
+            height="1080"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+            aria-hidden="true"
+          ></video>
         </div>
 
         <div class="hero__overlay" aria-hidden="true"></div>
@@ -414,44 +420,48 @@
           >
 
           <div class="stoop__column-1">
-            <div class="stoop__history">
+            <p>
               <strong>KOFI AMES:</strong>
-              <p>
-                It started because the super locked the basement. We had the
-                speaker, we had the mic, we didn’t have a room. So we carried
-                everything up the stairs and set it on the stoop.
-              </p>
-            </div>
-            <div class="stoop__history">
+              It started because the super locked the basement. We had the
+              speaker, we had the mic, we didn’t have a room. So we carried
+              everything up the stairs and set it on the stoop.
+            </p>
+
+            <p>
               <strong>MARCY RHODES:</strong>
-              <p>
-                Nobody planned it. Kofi plugged into the hallway outlet with an
-                extension cord that went through the mail slot. By four o’clock
-                there were thirty people on the sidewalk.
-              </p>
-            </div>
+              Nobody planned it. Kofi plugged into the hallway outlet with an
+              extension cord that went through the mail slot. By four o’clock
+              there were thirty people on the sidewalk.
+            </p>
           </div>
           <div class="stoop__column-2">
-            <div class="stoop__history">
+            <p>
               <strong>DRE MALONE:</strong>
-              <p>
-                I came for twenty minutes. I left at midnight. Everybody got one
-                verse, then you passed the mic down a step. If you were on the
-                top step, you were next.
-              </p>
-            </div>
-            <div class="stoop__history">
+              I came for twenty minutes. I left at midnight. Everybody got one
+              verse, then you passed the mic down a step. If you were on the top
+              step, you were next.
+            </p>
+
+            <p>
               <strong>NIA VELL:</strong>
-              <p>
-                The rule was simple. No beats from the internet. If you rapped,
-                you rapped over something somebody on that block made.
-              </p>
-            </div>
+              The rule was simple. No beats from the internet. If you rapped,
+              you rapped over something somebody on that block made.
+            </p>
           </div>
           <a href="#" class="btn mono stoop__button"
-            >read the story <span aria-hidden="true">→</span></a
+            >Read the full story <span aria-hidden="true">→</span></a
           >
         </div>
+      </section>
+
+      <!-- 05b Pinned quote -->
+      <section class="section" id="quote">
+        <figure class="grid quote__figure">
+          <blockquote class="display quote__quote">
+            <p>“The stoop was the studio. The block was the label.”</p>
+          </blockquote>
+          <figcaption class="mono quote__author">— Marcy Rhodes</figcaption>
+        </figure>
       </section>
 
       <!-- Marquee -->
